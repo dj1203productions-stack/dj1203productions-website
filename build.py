@@ -104,8 +104,8 @@ base = ["DJ/MC", "2 PA speakers", "2 subwoofers", "Wireless mic"]
 simple = base + ["Simple lighting"]
 full = base + ["Full production lighting", "Wireless uplighting", "Totem towers", "2 moving head lights"]
 choice = simple + ["Your choice of wireless uplighting <b>or</b> totem towers with 2 moving heads"]
-def pkg(name, price, hrs, items, tag=None):
-    return f'<div class="card pkg{" feat" if tag else ""}">{f"<span class=tag>{tag}</span>" if tag else ""}<h3>{name}</h3><div class="price">{price}</div><div class="hrs">{hrs}</div>{ticks(items) if items else ""}</div>'
+def pkg(name, price, hrs, items, tag=None, cta="Check my date"):
+    return f'<div class="card pkg{" feat" if tag else ""}">{f"<span class=tag>{tag}</span>" if tag else ""}<h3>{name}</h3><div class="price">{price}</div><div class="hrs">{hrs}</div>{ticks(items) if items else ""}<a class="btn ghost sm" href="book.html" style="margin-top:14px">{cta}</a></div>'
 def rates(rows): return '<table class="rates">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows) + "</table>"
 heroes = '<div class="note"><b>Hometown Heroes:</b> 10% off for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes">Details</a></div>'
 panels = [
@@ -116,29 +116,31 @@ panels = [
   + pkg("Middle School", "$1,000", "3 hours", full) + pkg("High School", "$1,300", "3 hours", full)
   + pkg("Prom / Homecoming (2 hours)", "$1,250", "2 hours", full) + pkg("Prom / Homecoming (4 hours)", "$1,500", "4 hours", full, "Most popular") + '</div>'),
  ("college", "College", "College events", "Every college package includes DJ/MC, 2 PA speakers, 2 subwoofers, wireless mic, full production lighting, wireless uplighting, totem towers and 2 moving head lights.",
-  '<div class="grid g2">' + pkg("Small Campus &amp; Greek Life", "$1,300", "3 hours", [])
-  + pkg("Campus Events &amp; Formals", "$1,500", "4 hours", [], "Most popular") + '</div>'),
+  '<div class="grid g2">' + pkg("Small Campus &amp; Greek Life", "$1,300", "3 hours", full)
+  + pkg("Campus Events &amp; Formals", "$1,500", "4 hours", full, "Most popular") + '</div>'),
  ("weddings", "Weddings", "Wedding packages", "From an intimate reception to the whole day, one flat price.",
   '<div class="grid g3">' + pkg("Value", "$1,200", "4 hours", simple) + pkg("Standard", "$1,500", "6 hours", simple)
   + pkg("Gold", "$1,800", "6 hours", simple + ["Wireless uplighting"]) + pkg("Platinum", "$2,000", "6 hours", full, "Most popular")
   + pkg("All-Day Wedding", "$2,500", "Up to 10 hours, ceremony through last dance", base + ["Ceremony audio"] + full[4:], "Best value") + '</div>'),
  ("quince", "Quincea&ntilde;eras &amp; Corporate", "Quincea&ntilde;eras &amp; corporate", "",
   '<div class="grid g2">' + pkg("Quincea&ntilde;era", "$1,300", "4 hours", ["Full DJ service", "2 PA speakers", "2 subwoofers", "Wireless mic", "Grand entrance music", "Special dances (father&ndash;daughter, court and more)"])
-  + pkg("Corporate Events", "Custom quote", "Based on your event", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging"]) + '</div>'),
+  + pkg("Corporate Events", "Custom quote", "Based on your event", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging", "Send your date, hours, headcount and venue and we&rsquo;ll send your quote"], None, "Request a corporate quote") + '</div>'),
  ("addons", "Add-ons", "Add-ons &amp; upgrades", "Add to any package.",
   '<div class="grid g2"><div class="card"><h3>Upgrades</h3>' + rates([("Ceremony audio", "$400"), ("Uplighting package", "$400"), ("Additional PA speaker", "$60 each / $100 pair"),
    ("Additional subwoofer", "$75 each / $125 pair"), ("Moving head light", "$75 each"), ("Outdoor tent rental", "$150")])
-  + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
+  + '</div><div class="card"><h3>Lighting, explained</h3>' + rates([("Uplighting", "Wireless LED lights around the room that wash the walls in your colors"), ("Totem towers", "Aluminum truss columns that frame the DJ booth and dance floor"), ("Moving heads", "Lights that sweep beams across the dance floor")]) + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
   + rates([("Single totem (static or color-changing wash)", "$150"), ("Pair of matching totems", "$275"), ("Moving head upgrade (beams, gobos, motion)", "+$75 per fixture")]) + '</div></div>'),
  ("policies", "Travel &amp; Policies", "Travel, time &amp; policies", "",
   '<div class="grid g2"><div class="card"><h3>&#128663; Travel &amp; mileage</h3>' + rates([("First 25 miles from ZIP 46628", "Free"), ("Each additional 25 miles", "$150"), ("Overnight travel", "Please call")])
   + '</div><div class="card"><h3>&#9201;&#65039; Overtime</h3>' + rates([("Extra hours before midnight", "$250/hr"), ("After midnight", "$450/hr")]) + '<p style="margin-top:10px">Billed in 30-minute increments. Must be approved by the client or day-of contact.</p></div>'
   + '<div class="card"><h3>&#129523; Load-in (stairs &amp; long carries)</h3>' + rates([("Stairs without elevator", "$50 per flight"), ("Carry 100&ndash;250 ft", "$75"), ("Carry 250&ndash;500 ft", "$150"), ("Carry 500+ ft", "$250 or quoted")]) + '<p style="margin-top:10px">Please tell us about stairs, elevators and the distance from unloading to setup when you book.</p></div>'
   + '<div class="card"><h3>&#127881; Holiday rates</h3>' + rates([("New Year&rsquo;s Eve, Christmas Day", "Double rate"), ("Christmas Eve, Thanksgiving, Fourth of July, Halloween", "+50%"), ("Memorial Day, Labor Day, St. Patrick&rsquo;s Day", "+25%")]) + '</div>'
+  + '<div class="card"><h3>&#128197; Booking &amp; payment</h3>' + rates([("Retainer to lock your date", "50% (non-refundable)"), ("Balance due", "14 days before your event"), ("Late payment fee", "$25 per day")]) + '<p style="margin-top:10px">Your quote and service agreement come first, and you pay the retainer when you sign.</p></div>'
   + '<div class="card"><h3>&#128179; Payment policy</h3><p>We don&rsquo;t accept any payment until your invoice is approved and the service agreement is signed by both parties. Please pay only the exact invoiced amount. Any overpayment is applied as a credit toward your event balance. We never refund overpayments by check, wire or gift card, and never send funds to a third party.</p></div>'
   + '<div class="card"><h3>&#128737;&#65039; Fully insured</h3><p>DJ1203 Productions, LLC carries general liability insurance. We&rsquo;re happy to send a Certificate of Insurance to you or your venue. Just ask at least 14 days before your event.</p></div></div>'),
 ]
 packages = (f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Packages &amp; pricing</p><h1>Pick your party</h1><p class="lead">Clear, upfront pricing for every kind of event. Every package includes a live DJ/MC and pro sound. Tap a category to jump to it. Run by Chris and Kelli, and we bring 110% to every client.</p></div></div>
+<div class="wrap" style="padding-top:22px"><div class="note"><b>Every package includes</b> a live DJ/MC, 2 PA speakers, 2 subwoofers, a wireless mic, and setup and teardown. We&rsquo;re fully insured, and Hometown Heroes get 10% off.</div></div>
 <div class="tabs"><div class="wrap">""" + "".join(f'<button data-t="{i}">{t}</button>' for i, t, *_ in panels) + "</div></div><div class=wrap>"
  + "".join(f'<div class="panel" id="{i}"><h2>{h}</h2>{f"<p class=lead>{d}</p>" if d else ""}<div style="margin-top:22px">{heroes if i in ("events","weddings","school") else ""}{c}</div>'
            f'<p class="muted" style="margin-top:26px">Want a quote for your date? <a href="book.html">Send your event details</a> or call <a href="tel:{TEL}">{PHONE}</a>.</p></div>' for i, t, h, d, c in panels)
