@@ -101,13 +101,13 @@ home = f"""
 
 # ---------- PACKAGES ----------
 base = ["DJ/MC", "2 PA speakers", "2 subwoofers", "Wireless mic"]
-simple = base + ["Simple lighting"]
+simple = base + ["Simple lighting (Chauvet GigBAR or equivalent)"]
 full = base + ["Full production lighting", "Wireless uplighting", "Totem towers", "2 moving head lights"]
 choice = simple + ["Your choice of wireless uplighting <b>or</b> totem towers with 2 moving heads"]
 def pkg(name, price, hrs, items, tag=None, cta="Check my date"):
     return f'<div class="card pkg{" feat" if tag else ""}">{f"<span class=tag>{tag}</span>" if tag else ""}<h3>{name}</h3><div class="price">{price}</div><div class="hrs">{hrs}</div>{ticks(items) if items else ""}<a class="btn ghost sm" href="book.html" style="margin-top:14px">{cta}</a></div>'
 def rates(rows): return '<table class="rates">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows) + "</table>"
-heroes = '<div class="note"><b>Hometown Heroes:</b> 10% off for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes">Details</a></div>'
+heroes = '<div class="note"><b>Hometown Heroes:</b> 10% off for military, first responders, nurses, teachers and truck drivers. One offer per booking, so you get whichever is worth more. <a href="about.html#heroes">Details</a></div>'
 panels = [
  ("events", "Events", "Standard events", "Birthdays, holiday parties, family gatherings and more.",
   '<div class="grid g3">' + pkg("Standard Event", "$600", "Up to 3 hours", simple, "Starting point") + '</div>'),
@@ -124,14 +124,14 @@ panels = [
   + pkg("All-Day Wedding", "$2,500", "Up to 10 hours, ceremony through last dance", base + ["Ceremony audio"] + full[4:], "Best value") + '</div>'),
  ("quince", "Quincea&ntilde;eras &amp; Corporate", "Quincea&ntilde;eras &amp; corporate", "",
   '<div class="grid g2">' + pkg("Quincea&ntilde;era", "$1,300", "4 hours", ["Full DJ service", "2 PA speakers", "2 subwoofers", "Wireless mic", "Grand entrance music", "Special dances (father&ndash;daughter, court and more)"])
-  + pkg("Corporate Events", "Custom quote", "Based on your event", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging", "Send your date, hours, headcount and venue and we&rsquo;ll send your quote"], None, "Request a corporate quote") + '</div>'),
+  + pkg("Corporate Events", "Custom quote", "Priced case by case", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging", "Send your date, hours, headcount and venue and we&rsquo;ll send your quote"], None, "Request a corporate quote") + '</div>'),
  ("addons", "Add-ons", "Add-ons &amp; upgrades", "Add to any package.",
   '<div class="grid g2"><div class="card"><h3>Upgrades</h3>' + rates([("Ceremony audio", "$400"), ("Uplighting package", "$400"), ("Additional PA speaker", "$60 each / $100 pair"),
    ("Additional subwoofer", "$75 each / $125 pair"), ("Moving head light", "$75 each"), ("Outdoor tent rental", "$150")])
-  + '</div><div class="card"><h3>Lighting, explained</h3>' + rates([("Uplighting", "Wireless LED lights around the room that wash the walls in your colors"), ("Totem towers", "Aluminum truss columns that frame the DJ booth and dance floor"), ("Moving heads", "Lights that sweep beams across the dance floor")]) + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
+  + '</div><div class="card"><h3>Lighting, explained</h3>' + rates([("Simple lighting", "A Chauvet GigBAR or equivalent lighting bar"), ("Uplighting", "Wireless LED lights around the room that wash the walls in your colors"), ("Totem towers", "Aluminum truss columns that frame the DJ booth and dance floor"), ("Moving heads", "Lights that sweep beams across the dance floor")]) + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
   + rates([("Single totem (static or color-changing wash)", "$150"), ("Pair of matching totems", "$275"), ("Moving head upgrade (beams, gobos, motion)", "+$75 per fixture")]) + '</div></div>'),
  ("policies", "Travel &amp; Policies", "Travel, time &amp; policies", "",
-  '<div class="grid g2"><div class="card"><h3>&#128663; Travel &amp; mileage</h3>' + rates([("First 25 miles from ZIP 46628", "Free"), ("Each additional 25 miles", "$150"), ("Overnight travel", "Please call")])
+  '<div class="grid g2"><div class="card"><h3>&#128663; Travel &amp; mileage</h3>' + rates([("First 25 miles one way from ZIP 46628", "Free"), ("Each additional 25 miles one way", "$150"), ("Overnight travel", "Please call")])
   + '</div><div class="card"><h3>&#9201;&#65039; Overtime</h3>' + rates([("Extra hours before midnight", "$250/hr"), ("After midnight", "$450/hr")]) + '<p style="margin-top:10px">Billed in 30-minute increments. Must be approved by the client or day-of contact.</p></div>'
   + '<div class="card"><h3>&#129523; Load-in (stairs &amp; long carries)</h3>' + rates([("Stairs without elevator", "$50 per flight"), ("Carry 100&ndash;250 ft", "$75"), ("Carry 250&ndash;500 ft", "$150"), ("Carry 500+ ft", "$250 or quoted")]) + '<p style="margin-top:10px">Please tell us about stairs, elevators and the distance from unloading to setup when you book.</p></div>'
   + '<div class="card"><h3>&#127881; Holiday rates</h3>' + rates([("New Year&rsquo;s Eve, Christmas Day", "Double rate"), ("Christmas Eve, Thanksgiving, Fourth of July, Halloween", "+50%"), ("Memorial Day, Labor Day, St. Patrick&rsquo;s Day", "+25%")]) + '</div>'
@@ -183,7 +183,7 @@ about = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">About DJ
 <section class="alt"><div class="wrap split"><div class="photo"><img src="assets/photos/booth-setup.jpg" alt="DJ1203 booth with the neon placard banner" style="aspect-ratio:4/5"></div>
 <div><p class="eyebrow" id="heroes">Hometown Heroes</p><h2>Thank you for what you do</h2><p class="muted">We proudly offer 10% off any base package to the people who keep our communities running:</p>
 {ticks(["Active-duty and retired military, Guard and Reserve", "First responders: police, fire and EMS", "Nurses", "Teachers", "Truck drivers"])}
-<p class="muted" style="margin-top:14px">Just show a valid ID or proof of service when you book, such as a Military ID, DD&#8209;214, department or employer ID, school ID or CDL. Applies to personal events.</p>
+<p class="muted" style="margin-top:14px">Just show a valid ID or proof of service when you book, such as a Military ID, DD&#8209;214, department or employer ID, school ID or CDL. Applies to personal events. One offer per booking: it can&rsquo;t be combined with other promotions, such as the free uplighting offer, and you get whichever is worth more.</p>
 <div class="cta"><a class="btn" href="book.html">Book with your discount</a></div></div></div></section>"""
 
 # ---------- BOOK ----------
@@ -201,7 +201,7 @@ agreement = [
  ("&#128737;&#65039; Liability &amp; insurance", ["Client holds DJ1203 Productions harmless for claims arising from guests, venue issues, weather or circumstances beyond our control.", "DJ1203 Productions carries general liability insurance and will provide a Certificate of Insurance on request. Please request it at least 14 days before the event."]),
  ("&#128274; Safety, security &amp; conduct", ["Client must maintain adequate security before, during and after the event.", "Client is responsible for theft, vandalism or damage caused by guests, attendees or venue staff, including dropped microphones.", "If threats, violence or unsafe conditions occur, the DJ may stop immediately and will allow up to 30 minutes for resolution before deciding whether to resume.", "Client remains responsible for full payment and any damages."]),
  ("&#128084; DJ dress code", ["Weddings &amp; formal: dress pants, dress shoes, button-down shirt; optional tie/blazer.", "Corporate: business-casual or business-professional.", "School / youth / casual: clean, professional casual; branded apparel allowed.", "Outdoor: weather-appropriate clothing."]),
- ("&#127894;&#65039; Hometown Heroes discount", ["10% off any base package for active or retired military, police, fire, EMS, nurses, teachers and truck drivers. Proof may be requested."]),
+ ("&#127894;&#65039; Hometown Heroes discount", ["10% off any base package for active or retired military, police, fire, EMS, nurses, teachers and truck drivers. Proof may be requested. It can&rsquo;t be combined with other promotions, such as free uplighting. You get whichever is worth more."]),
  ("&#128248; Media release", ["Clients choose whether DJ1203 Productions may use photos or video clips from the event for promotional purposes."]),
  ("&#128394;&#65039; Full contract &amp; signatures", ["The full contract comes with your quote. It must be signed along with the retainer to officially secure your event date.", "If the client is under 18, a parent or legal guardian must also sign and accepts responsibility for payment and all obligations."]),
 ]
