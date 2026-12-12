@@ -7,7 +7,7 @@ EMAIL = "chris@dj1203productions.com"; EMAIL2 = "dj1203productions@gmail.com"
 YELP = "https://www.yelp.com/biz/oTMMmo0TyqCyp_4M7_vQAA"
 SOCIAL = [("Facebook", "https://www.facebook.com/DJ1203Productions"), ("Instagram", "https://www.instagram.com/DJ1203Productions"),
           ("TikTok", "https://www.tiktok.com/@DJ1203Productions"), ("YouTube", "https://www.youtube.com/@DJ1203Productions"),
-          ("X", "https://www.x.com/DJ1203PRODUCTIONS"), ("Yelp", YELP)]
+          ("X", "https://x.com/dj1203078"), ("Yelp", YELP)]
 LABS = '<a href="https://dj1203labs.com" target="_blank" rel="noopener">DJ1203 Labs &#8599;</a>'
 PAGES = [("index.html", "Home"), ("packages.html", "Packages & Pricing"), ("gallery.html", "Gallery"),
          ("about.html", "About"), ("book.html", "Book Now"), ("shop.html", "Shop")]
