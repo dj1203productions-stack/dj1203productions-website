@@ -42,7 +42,7 @@ def shell(page, title, desc, body):
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-headphones.png" alt="DJ1203 Productions" style="height:62px;margin-bottom:12px"><p>South Bend's hometown DJ. Pro sound, lighting and energy for weddings, school dances, parties and corporate events across South Bend, Fort Wayne and SW Michigan.</p>{socials()}</div>
-<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}{LABS}</div>
+<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="blog.html">Blog</a>{LABS}</div>
 <div><h5>Info</h5><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
 <div class="contact"><h5>Contact</h5><a href="tel:{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:8px 0 0">South Bend, Indiana<br>Closed Mon &middot; Tue&ndash;Thu 12 pm&ndash;12 am<br>Fri&ndash;Sat 11 am&ndash;12 am &middot; Sun 12&ndash;8 pm</p></div>
 </div><div class="legal">&copy; 2026 DJ 1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
@@ -262,6 +262,31 @@ FAQ = [
 faq_html = '<section id="faq"><div class="wrap" style="max-width:900px"><p class="eyebrow">FAQ</p><h2>Questions we get a lot</h2>' + "".join(f'<details class="acc"><summary>{q}</summary><div class="b"><p>{a}</p></div></details>' for q, a in FAQ) + '</div></section>'
 home = home.replace('<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', faq_html + '\n\n<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', 1)
 
+# ---------- BLOG ----------
+POSTS = [("blog-henderson-castle-kalamazoo.html", "Henderson Castle, Kalamazoo: DJing a historic castle", "December 2026",
+  "What it&rsquo;s like to bring full DJ sound and lighting into Henderson Castle in Kalamazoo, and what to know if you&rsquo;re planning an event there.",
+  """<p class="lead">Some venues just do half the work for you. Henderson Castle in Kalamazoo is one of them: chandeliers, carved wood and old-world rooms full of character. When the lights come up and the dance floor fills, it feels like a party in a movie.</p>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth set up inside Henderson Castle in Kalamazoo" style="aspect-ratio:16/9;object-fit:cover"></div>
+<h2>Why we love playing Henderson Castle</h2>
+<p>Historic venues have character you can&rsquo;t fake. The rooms at Henderson Castle are full of detail, so lighting matters more than usual. Warm uplighting on the walls brings out the woodwork, and moving heads and beams make the dance floor pop without fighting the room. We run all of our lighting through SoundSwitch, so it moves with the music all night.</p>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-pink.jpg" alt="Mixing under pink lighting at Henderson Castle" style="aspect-ratio:16/9;object-fit:cover"></div>
+<h2>Planning a party or wedding at Henderson Castle?</h2>
+<p>A few things we&rsquo;d tell any client booking a historic venue like this:</p>
+<ul class="ticks"><li>Book a walkthrough. We visit the venue with you before your event to learn the layout, where we set up, and where we load in and out. It&rsquo;s included in your travel fee.</li><li>Think about the room. Older buildings have smaller rooms and sound that carries differently, so we set the speakers and volume to fill the space without overpowering your guests.</li><li>Ask about fog and haze. Some historic venues limit them because of smoke detectors, so we always check first.</li><li>Pick a color theme. Uplighting can match your decor and makes photos look incredible against the woodwork.</li></ul>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-castle-night.jpg" alt="Henderson Castle in Kalamazoo lit up at night" style="aspect-ratio:16/9;object-fit:cover"></div>
+<h2>Getting to Kalamazoo</h2>
+<p>We&rsquo;re based in South Bend, about 70 miles from Kalamazoo, so the travel fee is $300, and that covers your venue walkthrough too. See our <a href="dj-kalamazoo.html">Kalamazoo DJ page</a> for more, or check out the <a href="gallery.html">gallery</a> for more photos and video from Henderson Castle.</p>
+<p><b>Planning an event at Henderson Castle or anywhere in Southwest Michigan?</b> <a href="book.html">Check your date</a> and we&rsquo;ll get back to you with availability and a quote.</p>""")]
+def post_page(title, date, body):
+    return f"""<div class="page-hero"><div class="wrap" style="max-width:860px"><p class="eyebrow"><a href="blog.html">Blog</a> &middot; {date}</p><h1>{title}</h1></div></div>
+<section><div class="wrap prose" style="max-width:860px">{body}</div></section>
+<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2><p class="lead" style="margin:0 auto 24px">Tell us when, where and what kind of event.</p><a class="btn" href="book.html">Check my date</a> &nbsp; <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></div></section>"""
+blog = """<div class="page-hero"><div class="wrap"><p class="eyebrow">Blog</p><h1>From the booth</h1><p class="lead">Venue spotlights, event recaps and planning tips from DJ1203 Productions.</p></div></div>
+<section><div class="wrap"><div class="grid g2">""" + "".join(f'<a class="card" href="{f}"><h3>{t}</h3><p class="muted" style="margin:4px 0 8px">{d}</p><p>{x}</p><span class="more">Read more &rarr;</span></a>' for f, t, d, x, _ in POSTS) + "</div></div></section>"
+BLOG_ALL = [("blog.html", "Blog | DJ1203 Productions", blog)] + [(f, f"{t} | DJ1203 Productions", post_page(t, d, b)) for f, t, d, x, b in POSTS]
+BLOG_DESC = {"blog.html": "Venue spotlights, event recaps and planning tips from DJ1203 Productions, South Bend's hometown DJ."}
+BLOG_DESC.update({f: html.unescape(x)[:155] for f, t, d, x, _ in POSTS})
+
 # ---------- CITY PAGES ----------
 CITIES = [
  ("mishawaka", "Mishawaka", "about 5 miles", "free",
@@ -303,7 +328,7 @@ DESC = {"index.html": "South Bend DJ for weddings, school dances, parties and co
 ALL = [("index.html", "South Bend DJ for Weddings & Events | DJ1203 Productions", home), ("packages.html", "DJ Packages & Pricing in South Bend | DJ1203 Productions", packages),
                    ("gallery.html", "Gallery | DJ1203 Productions", gallery), ("about.html", "About | DJ1203 Productions", about),
                    ("book.html", "Book Now | DJ1203 Productions", book), ("shop.html", "Shop Merch | DJ1203 Productions", shop),
-                   ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms)] + CITY_ALL
+                   ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms)] + CITY_ALL + BLOG_ALL
 # ---------- EDM preview (served at /preview/, not indexed) ----------
 import os, re, json
 import shutil; shutil.rmtree("preview", ignore_errors=True)
@@ -320,7 +345,7 @@ for f, t, body in ALL:
         body = body.replace('<h1>South Bend DJ, where great music meets<br>unforgettable memories</h1>', '<h1>South Bend DJ, where great music meets<br><span class="grad">unforgettable memories</span></h1>')
         body = body.replace('</section>\n\n<section><div class="wrap"><p class="eyebrow">What we do', '</section>\n<div class="ticker" aria-label="Events we cover"><div>' + TICK * 2 + '</div></div>\n\n<section><div class="wrap"><p class="eyebrow">What we do', 1)
     body = body.replace('<section class="alt"', WAVE + '<section class="alt"')
-    page = shell(f, t, DESC.get(f, CITY_DESC.get(f, D)), body)
+    page = shell(f, t, DESC.get(f, CITY_DESC.get(f, BLOG_DESC.get(f, D))), body)
     page = page.replace('<link rel="icon"', '<link rel="canonical" href="https://dj1203productions.com/' + ('' if f == 'index.html' else f) + '"><link rel="icon"', 1)
     if f == 'index.html':
         import re as _re
