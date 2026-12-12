@@ -132,11 +132,11 @@ panels = [
   + '</div><div class="card"><h3>Lighting, explained</h3>' + rates([("Simple lighting", "A Chauvet GigBAR or equivalent lighting bar"), ("Uplighting", "Wireless LED lights around the room that wash the walls in your colors"), ("Totem towers", "Aluminum truss columns that frame the DJ booth and dance floor"), ("Moving heads", "Lights that sweep beams across the dance floor")]) + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
   + rates([("Single totem (static or color-changing wash)", "$150"), ("Pair of matching totems", "$275"), ("Moving head upgrade (beams, gobos, motion)", "+$75 per fixture")]) + '</div></div>'),
  ("policies", "Travel &amp; Policies", "Travel, time &amp; policies", "",
-  '<div class="grid g2"><div class="card"><h3>&#128663; Travel &amp; mileage</h3>' + rates([("First 25 miles one way from ZIP 46628", "Free"), ("Each additional 25 miles one way", "$150"), ("Overnight travel", "Please call")])
+  '<div class="grid g2"><div class="card"><h3>&#128663; Travel &amp; mileage</h3>' + rates([("First 25 miles from ZIP 46628", "Free"), ("26&ndash;50 miles", "$150"), ("51&ndash;75 miles", "$300"), ("76&ndash;100 miles", "$450"), ("Over 100 miles", "Please call")]) + '<p style="margin-top:10px">Your travel fee includes a walkthrough visit to your venue before the event, plus event day.</p>'
   + '</div><div class="card"><h3>&#9201;&#65039; Overtime</h3>' + rates([("Extra hours before midnight", "$250/hr"), ("After midnight", "$450/hr")]) + '<p style="margin-top:10px">Billed in 30-minute increments. Must be approved by the client or day-of contact.</p></div>'
   + '<div class="card"><h3>&#129523; Load-in (stairs &amp; long carries)</h3>' + rates([("Stairs without elevator", "$50 per flight"), ("Carry 100&ndash;250 ft", "$75"), ("Carry 250&ndash;500 ft", "$150"), ("Carry 500+ ft", "$250 or quoted")]) + '<p style="margin-top:10px">Please tell us about stairs, elevators and the distance from unloading to setup when you book.</p></div>'
   + '<div class="card"><h3>&#127881; Holiday rates</h3>' + rates([("New Year&rsquo;s Eve, Christmas Day", "Double rate"), ("Christmas Eve, Thanksgiving, Fourth of July, Halloween", "+50%"), ("Memorial Day, Labor Day, St. Patrick&rsquo;s Day", "+25%")]) + '</div>'
-  + '<div class="card"><h3>&#128197; Booking &amp; payment</h3>' + rates([("Retainer to lock your date", "50% (non-refundable)"), ("Balance due", "14 days before your event"), ("Late payment fee", "$25 per day")]) + '<p style="margin-top:10px">Your quote and service agreement come first, and you pay the retainer when you sign.</p></div>'
+  + '<div class="card"><h3>&#128197; Booking &amp; payment</h3>' + rates([("Retainer to lock your date", "50% (non-refundable)"), ("Balance due", "14 days before your event"), ("Late payment fee", "$25 per day"), ("Booked within 30 days of the event", "Full payment at signing; planning page done within 1 week"), ("Weddings &amp; quincea&ntilde;eras booked within 14 days", "$100 rush fee")]) + '<p style="margin-top:10px">Your quote and service agreement come first, and you pay the retainer when you sign.</p></div>'
   + '<div class="card"><h3>&#128179; Payment policy</h3><p>We don&rsquo;t accept any payment until your invoice is approved and the service agreement is signed by both parties. Please pay only the exact invoiced amount. Any overpayment is applied as a credit toward your event balance. We never refund overpayments by check, wire or gift card, and never send funds to a third party.</p></div>'
   + '<div class="card"><h3>&#128737;&#65039; Fully insured</h3><p>DJ1203 Productions, LLC carries general liability insurance. We&rsquo;re happy to send a Certificate of Insurance to you or your venue. Just ask at least 14 days before your event.</p></div></div>'),
 ]
@@ -241,6 +241,20 @@ terms = """<div class="page-hero"><div class="wrap"><h1>Terms &amp; conditions</
 <h2>Website</h2><p>Prices and packages on this website may change. Your signed agreement sets the price for your event.</p>
 <h2>Contact</h2><p>Reach us by phone at <a href="tel:2196084119">(219) 608-4119</a>, by email at <a href="mailto:chris@dj1203productions.com">chris@dj1203productions.com</a>, or through this website.</p></div></section>"""
 
+
+FAQ = [
+ ("How far do you travel, and what does it cost?", "We&rsquo;re based in South Bend (ZIP 46628). The first 25 miles are free. 26&ndash;50 miles is $150, 51&ndash;75 miles is $300 and 76&ndash;100 miles is $450. Over 100 miles, give us a call and we&rsquo;ll quote it."),
+ ("Do you visit the venue before the event?", "In most cases, yes, and it&rsquo;s included in your travel fee no matter where your venue is. Our first trip is a walkthrough with you to learn the layout, where we set up, and where we load in and out. The second trip is the event day itself."),
+ ("Can we send song requests and a do-not-play list?", "Absolutely. Once you book, you get your own online planning page where you can add must-play songs, mark songs you don&rsquo;t want played and adjust your timeline anytime. It works great for weddings. Please have requests in at least 14 days before the event. We take requests on the night too, as long as they fit the crowd and stay clean for school and youth events."),
+ ("What if something breaks during the event?", "We bring backups to every event: spare DJ controllers and mixers, spare audio gear, a spare computer and backup hard drives with our whole music library. If anything fails, we swap it out and the music keeps going."),
+ ("How far ahead should we book?", "For weddings, we recommend about six months out. Booking later is fine too, as long as your date is open. Popular dates fill up, so the sooner you check, the better."),
+ ("Can we book last minute?", "Yes, if your date is open. If you book within 30 days of your event, the full amount is due when you sign, and we&rsquo;ll ask you to finish your planning page within a week. Weddings and quincea&ntilde;eras booked within 14 days have a $100 rush fee to cover the faster planning."),
+ ("Are you insured?", "Yes. DJ1203 Productions, LLC carries general liability insurance, and we&rsquo;re happy to send a Certificate of Insurance to you or your venue. Just ask at least 14 days before your event."),
+ ("How do we lock in our date?", "Send us your event details, and we&rsquo;ll send your quote and service agreement. Your date is reserved once the agreement is signed and the 50% retainer is paid. The balance is due 14 days before the event."),
+]
+faq_html = '<section id="faq"><div class="wrap" style="max-width:900px"><p class="eyebrow">FAQ</p><h2>Questions we get a lot</h2>' + "".join(f'<details class="acc"><summary>{q}</summary><div class="b"><p>{a}</p></div></details>' for q, a in FAQ) + '</div></section>'
+home = home.replace('<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', faq_html + '\n\n<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', 1)
+
 # ---------- CITY PAGES ----------
 CITIES = [
  ("mishawaka", "Mishawaka", "about 5 miles", "free",
@@ -249,20 +263,20 @@ CITIES = [
   "Granger is a short drive from our home base, which makes it easy to book us for backyard parties, graduation open houses, wedding receptions and neighborhood events. Setup is quick and travel is free."),
  ("elkhart", "Elkhart", "about 16 miles", "free",
   "Elkhart is well within our free travel zone. We DJ weddings, school dances, quincea&ntilde;eras, company parties and private events across Elkhart, with clean, radio-friendly sets for school and youth events."),
- ("goshen", "Goshen", "about 26 miles", "a small travel fee by distance",
+ ("goshen", "Goshen", "about 30 miles", "$150 (26&ndash;50 miles)",
   "We cover Goshen for weddings, school dances, church dances and private parties. Our school and youth sets stay clean and radio-friendly, and our lighting turns gyms and banquet halls into a real dance floor."),
- ("culver", "Culver", "about 40 miles", "a travel fee by distance",
+ ("culver", "Culver", "about 40 miles", "$150 (26&ndash;50 miles)",
   "We've played Culver for school events and dances, and we're happy to come back for weddings, formals, graduation parties and lake-season celebrations."),
- ("kalamazoo", "Kalamazoo", "about 70 miles", "a travel fee by distance",
+ ("kalamazoo", "Kalamazoo", "about 70 miles", "$300 (51&ndash;75 miles)",
   "We DJ in Kalamazoo and across Southwest Michigan, including events at Henderson Castle. Weddings, birthdays, college events and parties get full production sound and lighting."),
- ("fort-wayne", "Fort Wayne", "about 85 miles", "a travel fee by distance",
+ ("fort-wayne", "Fort Wayne", "about 90 miles", "$450 (76&ndash;100 miles)",
   "We travel to Fort Wayne for weddings, retail and store events, corporate parties and private celebrations. Tell us your venue and hours, and we'll quote it with travel included."),
 ]
 def city_page(slug, name, miles, travel, intro):
     return f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">{name}, {'MI' if name=='Kalamazoo' else 'IN'}</p><h1>{name} DJ for weddings &amp; events</h1><p class="lead">DJ1203 Productions brings pro sound, lighting and a packed dance floor to {name}. We&rsquo;re based in South Bend, {miles} away.</p>
 <div class="cta"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" href="packages.html">See packages</a></div></div></div>
 <section><div class="wrap split"><div><h2>DJ service in {name}</h2><p class="muted">{intro}</p>
-{ticks([f"Travel to {name}: {travel}", "Every package includes a live DJ/MC, 2 PA speakers, 2 subwoofers and a wireless mic", "Weddings from $1,200, parties and events from $600", "Fully insured, with certificates of insurance for your venue on request", "Hometown Heroes: 10% off for military, first responders, nurses, teachers and truck drivers"])}</div>
+{ticks([f"Travel to {name}: {travel}. Exact fee is based on your venue address", "Travel fee includes a walkthrough visit before your event", "Every package includes a live DJ/MC, 2 PA speakers, 2 subwoofers and a wireless mic", "Weddings from $1,200, parties and events from $600", "Fully insured, with certificates of insurance for your venue on request", "Hometown Heroes: 10% off for military, first responders, nurses, teachers and truck drivers"])}</div>
 <div class="photo"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth and lighting at an event" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div></div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow">Events we cover in {name}</p><h2>Every kind of event</h2>
 <div class="grid svc" style="margin-top:22px">{"".join(f'<a class="card" href="{u}"><div class="ico">{i}</div><h3>{t}</h3><p>{d}</p><span class="more">See pricing &rarr;</span></a>' for t,d,u,i in cards)}</div></div></section>
@@ -301,7 +315,10 @@ for f, t, body in ALL:
     body = body.replace('<section class="alt"', WAVE + '<section class="alt"')
     page = shell(f, t, DESC.get(f, CITY_DESC.get(f, D)), body)
     page = page.replace('<link rel="icon"', '<link rel="canonical" href="https://dj1203productions.com/' + ('' if f == 'index.html' else f) + '"><link rel="icon"', 1)
-    if f == 'index.html': page = page.replace('</head>', LDJSON + '</head>', 1)
+    if f == 'index.html':
+        import re as _re
+        FAQLD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in FAQ]}) + '</script>'
+        page = page.replace('</head>', LDJSON + FAQLD + '</head>', 1)
     page = page.replace('<link rel="stylesheet" href="assets/site.css?v=2">', '<link rel="stylesheet" href="assets/site.css?v=2"><link rel="stylesheet" href="assets/site-edm.css">')
     page = page.replace('family=Oswald:wght@400;500;600', 'family=Oswald:wght@400;500;600;700')
     page = page.replace("</body>", REVEAL + (REEL if f == "index.html" else "") + "</body>")
