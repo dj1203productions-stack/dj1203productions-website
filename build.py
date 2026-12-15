@@ -265,7 +265,30 @@ faq_html = '<section id="faq"><div class="wrap" style="max-width:900px"><p class
 home = home.replace('<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', faq_html + '\n\n<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', 1)
 
 # ---------- BLOG ----------
-POSTS = [("blog-henderson-castle-kalamazoo.html", "Henderson Castle, Kalamazoo: DJing a historic castle", "December 2026",
+POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the dance floor full all night", "December 2026",
+  "A prom DJ&rsquo;s answers to the questions committees ask most: keeping students dancing, keeping the music clean, when to book, lighting that matches your theme, and song requests.",
+  """<p class="lead">Every prom committee I talk to has the same worry. They&rsquo;ve seen a DJ stand behind a laptop and hit play while half the class sits on their phones. Nobody wants that for their prom. So here are straight answers to the questions committees and advisors ask me most, from someone who&rsquo;d rather be the reason nobody leaves the floor.</p>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/culver-dance-floor.jpg" alt="Students dancing under purple lighting at a school dance DJed by DJ1203 Productions" style="aspect-ratio:16/9;object-fit:cover"></div>
+<h2>How do you keep students on the dance floor?</h2>
+<p>I bring a club atmosphere to every event I play, prom included. I&rsquo;m high energy and positive, and I just want people to have fun. That&rsquo;s the most important thing to me. But energy alone doesn&rsquo;t keep a floor full. The real job is reading the room: watching the crowd, matching the music to the energy, and knowing when to bring it up or bring it down.</p>
+<h2>Will the music be clean and school-appropriate?</h2>
+<p>Yes. I screen every song before it goes in my playlist, and not just for language. I also screen for anything suggestive. Advisors and principals can relax, and students still get the songs they actually want to hear, just the clean versions.</p>
+<h2>Can students request songs?</h2>
+<p>Absolutely, and we encourage it. For a dance at Culver Academies this year, the organizer set up a shared Spotify playlist and every student could add songs to it. We went through the whole list, made sure everything was appropriate and non-suggestive, then played it for them that night. Students felt like it was their dance, because it was.</p>
+<p>Requests at the booth are welcome too. My one rule, at any event: your request needs to match the vibe of what&rsquo;s playing right now. That keeps a random curveball from killing a packed dance floor, and it keeps the night moving.</p>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/booth-totems-moving-heads.jpg" alt="DJ1203 Productions booth with lit totem towers and moving head lights" style="aspect-ratio:16/9;object-fit:cover"></div>
+<h2>What does the lighting add, and can it match our theme?</h2>
+<p>Our prom package comes with full production lighting: totem towers, moving heads and uplighting, all run over DMX. I use software called SoundSwitch to script light shows to every song in the playlist, so the lights hit with the music instead of just flashing in the background. It adds a whole new level to music that&rsquo;s already great.</p>
+<p>And yes, we can match the colors to your prom theme. Tell us your colors and the lighting follows them all night.</p>
+<h2>How far ahead should we book a prom DJ?</h2>
+<p>My advice is to start at least six months out. Prom season dates go fast, and booking early gives you time to plan the music, the theme and the timeline without rushing.</p>
+<h2>What does the DJ need from the committee?</h2>
+<p>A few details make the night run smooth. Here&rsquo;s the checklist I go through with every school:</p>
+<ul class="ticks"><li>The venue: a high school gym, a banquet hall or an event space.</li><li>The layout, so we know where the DJ booth and dance floor go.</li><li>Load-in and load-out times: how early we can arrive and how late we can stay.</li><li>Any sound restrictions, like decibel limits.</li><li>Your theme colors, for the lighting.</li><li>Your song list or shared playlist, if students are adding requests.</li></ul>
+<p>We also offer a walkthrough of the venue before the event, so nothing is a surprise on the night.</p>
+<h2>Planning prom in South Bend or anywhere in Michiana?</h2>
+<p>We DJ proms, homecomings and school dances across northern Indiana and southwest Michigan. See our <a href="packages.html">packages</a> for prom pricing, or <a href="book.html">check your date</a> and we&rsquo;ll get back to you with availability.</p>"""),
+ ("blog-henderson-castle-kalamazoo.html", "Henderson Castle, Kalamazoo: DJing a historic castle", "December 2026",
   "What it&rsquo;s like to bring full DJ sound and lighting into Henderson Castle in Kalamazoo, and what to know if you&rsquo;re planning an event there.",
   """<p class="lead">Some venues just do half the work for you. Henderson Castle in Kalamazoo is one of them: chandeliers, carved wood and old-world rooms full of character. When the lights come up and the dance floor fills, it feels like a party in a movie.</p>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth set up inside Henderson Castle in Kalamazoo" style="aspect-ratio:16/9;object-fit:cover"></div>
