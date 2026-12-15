@@ -52,3 +52,8 @@ a[href^="tel:"]{white-space:nowrap}
 .store .ec-size .grid-product__image-wrap,.store .ec-size .grid-product__picture{border-radius:10px;overflow:hidden}
 .store .ecwid-productBrowser{background:var(--ink)!important}
 .store .ec-size .grid-product__title,.store .ec-size .grid-product__title-inner,.store .ec-size .grid-product__price-value{color:#e8edf3!important}
+/* merch tiles: a lit studio backdrop so black gear stands out on the dark page */
+.store .ec-size .grid-product__image{background:radial-gradient(120% 90% at 50% 35%,#f3f5f8 0%,#dfe4ea 55%,#b8c1cc 100%)!important;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(43,179,201,.35),0 14px 40px rgba(0,0,0,.55);transition:box-shadow .2s}
+.store .ec-size .grid-product__image-wrap,.store .ec-size .grid-product__bg{background:transparent!important}
+.store .ec-size .grid-product__picture{mix-blend-mode:multiply}
+.store .ec-size .grid-product:hover .grid-product__image{box-shadow:0 0 0 2px var(--teal),0 14px 40px rgba(0,0,0,.55)}
