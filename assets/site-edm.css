@@ -50,3 +50,5 @@ a[href^="tel:"]{white-space:nowrap}
 /* merch store: keep it inside the dark page, product photos as framed tiles */
 .store .embed{background:transparent;padding:0;border:0}
 .store .ec-size .grid-product__image-wrap,.store .ec-size .grid-product__picture{border-radius:10px;overflow:hidden}
+.store .ecwid-productBrowser{background:var(--ink)!important}
+.store .ec-size .grid-product__title,.store .ec-size .grid-product__title-inner,.store .ec-size .grid-product__price-value{color:#e8edf3!important}
