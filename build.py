@@ -216,8 +216,9 @@ book = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Book now<
 <section class="alt" id="agreement"><div class="wrap" style="max-width:900px"><p class="eyebrow">Before you book</p><h2>Service agreement summary</h2><p class="muted">This is a summary of the DJ1203 Productions, LLC service agreement. The full contract comes with your quote and must be signed, along with the retainer, to confirm your event. Tap a section to open it.</p>{acc}</div></section>"""
 
 # ---------- SHOP ----------
-shop = """<div class="page-hero"><div class="wrap"><p class="eyebrow">Merch</p><h1>Rep DJ1203</h1><p class="lead">Hoodies, hats, tees and beanies. Wear the brand to the next party.</p></div></div>
-<section style="padding-top:44px"><div class="wrap"><div class="embed"><div id="my-store-137282256"></div>
+shop = """<div class="page-hero"><div class="wrap"><h1>DJ1203 merch</h1><p class="lead">Hats, hoodies, a beanie and a heavyweight tee with the DJ1203 logo. Made to order and shipped to your door.</p></div></div>
+<section class="store" style="padding-top:36px"><div class="wrap"><div class="embed"><div id="my-store-137282256"></div>
+<script>window.ec=window.ec||{};ec.storefront=ec.storefront||{};ec.storefront.product_list_show_sort_viewas_options=false;ec.config=ec.config||{};ec.config.chameleon=ec.config.chameleon||{};ec.config.chameleon.colors={'color-background':'#06070b','color-foreground':'#e8edf3','color-link':'#2bb3c9','color-button':'#2bb3c9','color-price':'#ffffff'};ec.config.chameleon.font={'font-family':'Inter,system-ui,sans-serif'};</script>
 <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?137282256&data_platform=code" charset="utf-8"></script>
 <script type="text/javascript">xProductBrowser("categoriesPerRow=3","views=grid(20,3) list(60) table(60)","categoryView=grid","searchView=list","id=my-store-137282256");</script></div></div></section>"""
 
