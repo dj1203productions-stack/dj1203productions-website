@@ -27,7 +27,7 @@ def shell(page, title, desc, body):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=2"></head>
 <body class="nojs">
-<div class="promo" id="promo">Get the glow &#10024; <b>FREE uplighting ($400 value)</b> with any package booked by Dec 31, 2026! <a href="book.html" style="color:#fff">Book now &rarr;</a></div>
+<div class="promo" id="promo"><b>Free uplighting ($400 value)</b> with any package booked by Dec 31, 2026. <a href="book.html">Book now</a></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html" aria-label="DJ1203 Productions home"><img src="assets/logo-headphones.png" alt="DJ1203 Productions"></a>
 <nav class="top">{top}<a class="btn sm tl" href="book.html">Book Now</a><button class="menu-btn" id="menuBtn" aria-label="Open menu"><i></i>Menu</button></nav>
@@ -36,16 +36,16 @@ def shell(page, title, desc, body):
 <aside class="drawer" aria-label="Menu"><button class="x" id="closeBtn" aria-label="Close menu">&times;</button>
 <img src="assets/logo-headphones.png" alt="" style="height:54px;margin-bottom:6px">
 <h4>Explore</h4>{drawer}{LABS}
-<h4>Info</h4><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a>
+<h4>Info</h4><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a>
 <a class="btn" href="book.html">Check my date</a>
 <p class="call">Call or text <a href="tel:{TEL}">{PHONE}</a></p></aside>
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-headphones.png" alt="DJ1203 Productions" style="height:62px;margin-bottom:12px"><p>South Bend's hometown DJ. Pro sound, lighting and energy for weddings, school dances, parties and corporate events across South Bend, Fort Wayne and SW Michigan.</p>{socials()}</div>
 <div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="blog.html">Blog</a>{LABS}</div>
-<div><h5>Info</h5><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
+<div><h5>Info</h5><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
 <div class="contact"><h5>Contact</h5><a href="tel:{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:8px 0 0">South Bend, Indiana<br>Closed Mon &middot; Tue&ndash;Thu 12 pm&ndash;12 am<br>Fri&ndash;Sat 11 am&ndash;12 am &middot; Sun 12&ndash;8 pm</p></div>
-</div><div class="legal">&copy; 2026 DJ 1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
+</div><div class="legal">&copy; 2026 DJ1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
 <div class="lb" id="lb"><button aria-label="Close">&times;</button><img alt=""></div>
 <script>
 document.body.classList.remove('nojs');
@@ -68,14 +68,14 @@ cards = [("Weddings", "From the first dance to last call. Packages from $1,200, 
          ("Corporate", "Conferences, galas and company parties. Custom quotes based on your event.", "packages.html#corporate", "&#127970;")]
 home = f"""
 <section class="hero"><div class="reel" aria-hidden="true"><video class="bg on" autoplay muted playsinline preload="auto" poster="assets/video/henderson-castle.jpg"><source src="assets/video/henderson-castle.mp4" type="video/mp4"></video><video class="bg" muted playsinline preload="none" poster="assets/video/laser-show.jpg"><source src="assets/video/laser-show.mp4" type="video/mp4"></video><video class="bg" muted playsinline preload="none" poster="assets/video/beams-booth.jpg"><source src="assets/video/beams-booth.mp4" type="video/mp4"></video></div>
-<div class="wrap"><p class="eyebrow">South Bend &middot; Mishawaka &middot; Elkhart &middot; Fort Wayne &middot; SW Michigan</p>
-<h1>South Bend DJ, where great music meets<br>unforgettable memories</h1>
-<p>Pro-level sound, lighting and energy for weddings, school dances, parties and corporate events. Your hometown DJ, treating every client like a neighbor.</p>
+<div class="wrap">
+<h1>The South Bend DJ who keeps the dance floor full</h1>
+<p>Live DJ and MC, pro sound and lighting for weddings, school dances, parties and corporate events. Based in South Bend, playing Mishawaka, Elkhart, Fort Wayne and Southwest Michigan.</p>
 <div class="cta"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" href="packages.html">See packages</a></div>
 <div class="hero-track"><span class="ht-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Hear the vibe: <b>Circuitry of the Night</b></span><iframe title="Circuitry of the Night by DJ1203 on SoundCloud" width="100%" height="20" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/dj1203pro/circuitry-of-the-night&color=%232bb3c9&inverse=true&auto_play=false&show_user=true"></iframe></div></div></section>
 
 <section><div class="wrap"><p class="eyebrow">What we do</p><h2>Every kind of event</h2>
-<div class="grid svc" style="margin-top:26px">{"".join(f'<a class="card" href="{u}"><div class="ico">{i}</div><h3>{t}</h3><p>{d}</p><span class="more">See pricing &rarr;</span></a>' for t,d,u,i in cards)}</div></div></section>
+<div class="evlist">{"".join(f'<a class="ev" href="{u}"><b>{t}</b><span>{d}</span></a>' for t,d,u,i in cards)}</div></div></section>
 
 <section class="alt"><div class="wrap split">
 <div class="photo"><img src="assets/photos/chris-henderson-smile.jpg" alt="Chris of DJ1203 Productions smiling behind his DJ booth at Henderson Castle" style="aspect-ratio:4/5"></div>
@@ -216,8 +216,9 @@ book = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Book now<
 <section class="alt" id="agreement"><div class="wrap" style="max-width:900px"><p class="eyebrow">Before you book</p><h2>Service agreement summary</h2><p class="muted">This is a summary of the DJ1203 Productions, LLC service agreement. The full contract comes with your quote and must be signed, along with the retainer, to confirm your event. Tap a section to open it.</p>{acc}</div></section>"""
 
 # ---------- SHOP ----------
-shop = """<div class="page-hero"><div class="wrap"><p class="eyebrow">Merch</p><h1>Rep DJ1203</h1><p class="lead">Hoodies, hats, tees and beanies. Wear the brand to the next party.</p></div></div>
-<section style="padding-top:44px"><div class="wrap"><div class="embed"><div id="my-store-137282256"></div>
+shop = """<div class="page-hero"><div class="wrap"><h1>DJ1203 merch</h1><p class="lead">Hats, hoodies, a beanie and a heavyweight tee with the DJ1203 logo. Made to order and shipped to your door.</p></div></div>
+<section class="store" style="padding-top:36px"><div class="wrap"><div class="embed"><div id="my-store-137282256"></div>
+<script>window.ec=window.ec||{};ec.storefront=ec.storefront||{};ec.storefront.product_list_show_sort_viewas_options=false;ec.config=ec.config||{};ec.config.chameleon=ec.config.chameleon||{};ec.config.chameleon.colors={'color-background':'#06070b','color-foreground':'#e8edf3','color-link':'#2bb3c9','color-button':'#2bb3c9','color-price':'#ffffff'};ec.config.chameleon.font={'font-family':'Inter,system-ui,sans-serif'};</script>
 <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?137282256&data_platform=code" charset="utf-8"></script>
 <script type="text/javascript">xProductBrowser("categoriesPerRow=3","views=grid(20,3) list(60) table(60)","categoryView=grid","searchView=list","id=my-store-137282256");</script></div></div></section>"""
 
@@ -237,7 +238,7 @@ terms = """<div class="page-hero"><div class="wrap"><h1>Terms &amp; conditions</
 <h2>Event requirements</h2><p>The client provides a safe setup area and adequate electrical power, and the venue must support professional audio and lighting.</p>
 <h2>Liability</h2><p>DJ1203 Productions is not responsible for damage caused by venue conditions, guest behavior or outside factors.</p>
 <h2>Cancellations &amp; changes</h2><p>Please communicate changes promptly. Rescheduling depends on availability, and payments and retainers may be non-refundable depending on the situation.</p>
-<h2>Media &amp; content</h2><p>Mixes, videos, photos and branded content created by DJ1203 Productions belong to DJ 1203 Productions, LLC.</p>
+<h2>Media &amp; content</h2><p>Mixes, videos, photos and branded content created by DJ1203 Productions belong to DJ1203 Productions, LLC.</p>
 <h2>Website</h2><p>Prices and packages on this website may change. Your signed agreement sets the price for your event.</p>
 <h2>Contact</h2><p>Reach us by phone at <a href="tel:2196084119">(219) 608-4119</a>, by email at <a href="mailto:chris@dj1203productions.com">chris@dj1203productions.com</a>, or through this website.</p></div></section>"""
 
@@ -262,7 +263,8 @@ FAQ = [
  ("How do we lock in our date?", "Send us your event details, and we&rsquo;ll send your quote and service agreement. Your date is reserved once the agreement is signed and the 50% retainer is paid. The balance is due 14 days before the event."),
 ]
 faq_html = '<section id="faq"><div class="wrap" style="max-width:900px"><p class="eyebrow">FAQ</p><h2>Questions we get a lot</h2>' + "".join(f'<details class="acc"><summary>{q}</summary><div class="b"><p>{a}</p></div></details>' for q, a in FAQ) + '</div></section>'
-home = home.replace('<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', faq_html + '\n\n<section class="band"><div class="wrap"><h2>Ready to lock in your date?</h2>', 1)
+faq_page = '<div class="page-hero"><div class="wrap"><h1>Questions we get a lot</h1><p class="lead">Travel, setup, music, lighting, timing and booking. Still wondering about something? Call or text <a href="tel:2196084119">(219) 608-4119</a>.</p></div></div>' + faq_html.replace('<section id="faq">','<section id="faq" style="padding-top:36px">').replace('<h2>Questions we get a lot</h2>','')
+home = home.replace('<a class="btn" href="book.html">Check my date</a> &nbsp; <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></div></section>'.replace('{TEL}',TEL).replace('{PHONE}',PHONE), '<a class="btn" href="book.html">Check my date</a> &nbsp; <a class="btn ghost" href="tel:'+TEL+'">Call '+PHONE+'</a><p class="faqlink">Questions first? <a href="faq.html">Read the FAQ</a></p></div></section>', 1)
 
 # ---------- BLOG ----------
 POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the dance floor full all night", "December 2026",
@@ -336,7 +338,7 @@ def city_page(slug, name, miles, travel, intro):
 {ticks([f"Travel to {name}: {travel}. Exact fee is based on your venue address", "Travel fee includes a walkthrough visit before your event", "Every package includes a live DJ/MC, 2 PA speakers, 2 subwoofers and a wireless mic", "Weddings from $1,200, parties and events from $600", "Fully insured, with certificates of insurance for your venue on request", "Hometown Heroes: 10% off for military, first responders, nurses, teachers and truck drivers"])}</div>
 <div class="photo"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth and lighting at an event" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div></div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow">Events we cover in {name}</p><h2>Every kind of event</h2>
-<div class="grid svc" style="margin-top:22px">{"".join(f'<a class="card" href="{u}"><div class="ico">{i}</div><h3>{t}</h3><p>{d}</p><span class="more">See pricing &rarr;</span></a>' for t,d,u,i in cards)}</div></div></section>
+<div class="evlist">{"".join(f'<a class="ev" href="{u}"><b>{t}</b><span>{d}</span></a>' for t,d,u,i in cards)}</div></div></section>
 <section><div class="wrap" style="max-width:760px"><h2>Also serving nearby</h2><p class="muted">{" &middot; ".join(f'<a href="dj-{s}.html">{n}</a>' for s,n,*_ in CITIES if s!=slug)} &middot; <a href="index.html">South Bend</a></p></div></section>
 <section class="band"><div class="wrap"><h2>Booking a {name} event?</h2><p class="lead" style="margin:0 auto 24px">Send your date, venue and hours, and we&rsquo;ll get back to you with availability and a quote.</p><a class="btn" href="book.html">Check my date</a> &nbsp; <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></div></section>"""
 CITY_ALL = [(f"dj-{s}.html", f"{n} DJ for Weddings & Events | DJ1203 Productions", city_page(s, n, m, t, i)) for s, n, m, t, i in CITIES]
@@ -349,35 +351,33 @@ DESC = {"index.html": "South Bend DJ for weddings, school dances, parties and co
         "gallery.html": "Photos and video from DJ1203 Productions events: weddings, school dances and parties with pro sound, uplighting and moving head lights in Michiana.",
         "about.html": "Meet Chris and Kelli of DJ1203 Productions, South Bend's hometown DJ and event coordinator team, and learn about our Hometown Heroes discount.",
         "book.html": "Check your date with DJ1203 Productions. Send your event details, get a quote and service agreement, and lock in your DJ with a 50% retainer.",
-        "shop.html": "DJ1203 Productions merch: hoodies, hats, tees and beanies."}
+        "shop.html": "DJ1203 Productions merch: hoodies, hats, tees and beanies.",
+        "faq.html": "Answers about travel fees, venue walkthroughs, song requests, clean music, lighting, setup times, overtime and cancellations from DJ1203 Productions in South Bend."}
 ALL = [("index.html", "South Bend DJ for Weddings & Events | DJ1203 Productions", home), ("packages.html", "DJ Packages & Pricing in South Bend | DJ1203 Productions", packages),
                    ("gallery.html", "Gallery | DJ1203 Productions", gallery), ("about.html", "About | DJ1203 Productions", about),
                    ("book.html", "Book Now | DJ1203 Productions", book), ("shop.html", "Shop Merch | DJ1203 Productions", shop),
-                   ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms)] + CITY_ALL + BLOG_ALL
+                   ("faq.html", "DJ FAQ: Travel, Setup, Music & Booking | DJ1203 Productions", faq_page), ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms)] + CITY_ALL + BLOG_ALL
 # ---------- EDM preview (served at /preview/, not indexed) ----------
 import os, re, json
 import shutil; shutil.rmtree("preview", ignore_errors=True)
 import math
-_pts = " ".join(f"L{x/2:.1f} {23 + 16*math.sin(x*0.045)*(0.35+0.65*abs(math.sin(x*0.004))):.1f}" for x in range(0, 2401, 6))
-WAVE = '<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2bb3c9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M0 23 ' + _pts + '" fill="none" stroke="url(#wg)" stroke-width="1.6"/></svg>'
-TICK = "".join(f"<span>{w}</span><b>&#9670;</b>" for w in ["Weddings", "School dances", "Quincea&ntilde;eras", "Proms &amp; homecoming", "College events", "Corporate", "Birthdays", "Holiday parties"])
 LDJSON = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "EntertainmentBusiness", "name": "DJ1203 Productions, LLC", "url": "https://dj1203productions.com", "telephone": "+1-219-608-4119", "email": "chris@dj1203productions.com", "description": "South Bend DJ for weddings, school dances, parties and corporate events with professional sound and lighting.", "areaServed": [{"@type": "City", "name": n} for n in ["South Bend", "Mishawaka", "Elkhart", "Goshen", "Culver", "Fort Wayne", "Kalamazoo"]], "sameAs": [u for _, u in SOCIAL]}) + '</script>'
 REEL = """<script>(function(){var v=document.querySelectorAll('.reel video');if(v.length<2)return;var i=0;function next(){var cur=v[i];i=(i+1)%v.length;var n=v[i];n.preload='auto';n.currentTime=0;var p=n.play();if(p&&p.catch)p.catch(function(){});n.classList.add('on');cur.classList.remove('on');setTimeout(function(){cur.pause()},1200)}v.forEach(function(x){x.addEventListener('ended',next)});})();</script>"""
-REVEAL = """<script>(function(){var els=document.querySelectorAll('main h2,main .card,main .photo,main .strip img,main .gal a,main .vids figure,main details.acc,main .embed');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})})();</script>"""
 for f, t, body in ALL:
-    if f == "index.html":
-        body = body.replace('<div class="wrap"><p class="eyebrow">South Bend', '<div class="wrap"><div class="eq" aria-hidden="true">' + "<i></i>" * 7 + '</div><p class="eyebrow">South Bend', 1)
-        body = body.replace('<h1>South Bend DJ, where great music meets<br>unforgettable memories</h1>', '<h1>South Bend DJ, where great music meets<br><span class="grad">unforgettable memories</span></h1>')
-        body = body.replace('</section>\n\n<section><div class="wrap"><p class="eyebrow">What we do', '</section>\n<div class="ticker" aria-label="Events we cover"><div>' + TICK * 2 + '</div></div>\n\n<section><div class="wrap"><p class="eyebrow">What we do', 1)
-    body = body.replace('<section class="alt"', WAVE + '<section class="alt"')
     page = shell(f, t, DESC.get(f, CITY_DESC.get(f, BLOG_DESC.get(f, D))), body)
     page = page.replace('<link rel="icon"', '<link rel="canonical" href="https://dj1203productions.com/' + ('' if f == 'index.html' else f) + '"><link rel="icon"', 1)
-    if f == 'index.html':
-        import re as _re
+    if f == 'faq.html':
         FAQLD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in FAQ]}) + '</script>'
-        page = page.replace('</head>', LDJSON + FAQLD + '</head>', 1)
+        page = page.replace('</head>', FAQLD + '</head>', 1)
+    if f == 'index.html':
+        page = page.replace('</head>', LDJSON + '</head>', 1)
     page = page.replace('<link rel="stylesheet" href="assets/site.css?v=2">', '<link rel="stylesheet" href="assets/site.css?v=2"><link rel="stylesheet" href="assets/site-edm.css">')
     page = page.replace('family=Oswald:wght@400;500;600', 'family=Oswald:wght@400;500;600;700')
-    page = page.replace("</body>", REVEAL + (REEL if f == "index.html" else "") + "</body>")
+    page = page.replace("</body>", (REEL if f == "index.html" else "") + "</body>")
+    page = page.replace('<p class="eyebrow" id="heroes">Hometown Heroes</p>', '<span id="heroes"></span>')
+    page = re.sub(r'<p class="eyebrow"><a href="blog.html">Blog</a> &middot; ([^<]+)</p>', r'<p class="meta"><a href="blog.html">Blog</a>, \1</p>', page)
+    page = re.sub(r'<p class="eyebrow"[^>]*>.*?</p>', '', page)
+    page = re.sub(r'(<h3>|<summary>)(?:&#\d+;)+\s*', r'\1', page)
+    page = page.replace(' &rarr;</span>', '</span>').replace(' &rarr;</a>', '</a>')
     open(f, "w").write(page)
 print("built")
