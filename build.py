@@ -120,7 +120,7 @@ panels = [
   + pkg("Campus Events &amp; Formals", "$1,500", "4 hours", full, "Most popular") + '</div>'),
  ("weddings", "Weddings", "Wedding packages", "From an intimate reception to the whole day, one flat price.",
   '<div class="grid g3">' + pkg("Value", "$1,200", "5 hours", simple) + pkg("Standard", "$1,500", "6 hours", simple)
-  + pkg("Gold", "$1,800", "6 hours", simple + ["Wireless uplighting"]) + pkg("Platinum", "$2,000", "6 hours", full, "Most popular")
+  + pkg("Platinum", "$2,000", "6 hours", full, "Most popular")
   + pkg("All-Day Wedding", "$2,500", "Up to 10 hours, ceremony through last dance", base + ["Ceremony audio"] + full[4:], "Best value") + '</div>'),
  ("quince", "Quincea&ntilde;eras", "Quincea&ntilde;eras", "",
   '<div class="grid g2">' + pkg("Quincea&ntilde;era", "$1,300", "4 hours", ["Full DJ service", "2 PA speakers", "2 subwoofers", "Wireless mic", "Grand entrance music", "Special dances (father&ndash;daughter, court and more)"]) + '</div>'),
