@@ -176,6 +176,60 @@
   PRICES.types.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; o.textContent = t.name; typeSel.appendChild(o); });
   function fillTimes(sel, from, to, def) { for (var m = from; m <= to; m += 30) { var o = document.createElement('option'); o.value = m; o.textContent = timeLabel(m) + (m >= 1440 ? ' (next day)' : ''); if (m === def) o.selected = true; sel.appendChild(o); } }
   fillTimes($('q-start'), 8 * 60, 23 * 60 + 30, 19 * 60);
+  var typesBox = $('q-types');
+  typesBox.innerHTML = PRICES.types.map(function (t) {
+    var lo = t.pkgs.length ? Math.min.apply(null, t.pkgs.map(function (p) { return p.price; })) : 0;
+    var sub = t.call ? 'Custom quote' : (t.pkgs.length > 1 ? 'from ' : '') + money(lo);
+    return '<button type="button" class="qtile qtype" role="radio" aria-checked="false" data-type="' + t.id + '"><b>' + esc(t.name) + '</b><strong>' + sub + '</strong></button>';
+  }).join('');
+  typesBox.onclick = function (e) { var b = e.target.closest('[data-type]'); if (!b) return; typeSel.value = b.dataset.type; typeSel.onchange(); };
+  var A = PRICES.addons;
+  var TILES = [
+    { id: 'q-cer', kind: 'check', name: 'Ceremony audio', price: money(A.ceremony), desc: 'Mics and speakers for your ceremony', show: function (t, p) { return t.ceremony && !p.ceremonyIncluded; } },
+    { id: 'q-pa', kind: 'qty', max: 4, name: 'Extra PA speaker', price: money(A.paEach) + ' each, ' + money(A.paPair) + ' a pair', desc: 'More coverage for big rooms' },
+    { id: 'q-sub', kind: 'qty', max: 4, name: 'Extra subwoofer', price: money(A.subEach) + ' each, ' + money(A.subPair) + ' a pair', desc: 'More bass on the dance floor' },
+    { id: 'q-heads', kind: 'qty', max: 6, name: 'Moving head light', price: money(A.movingHead) + ' each', desc: 'Beams that sweep the dance floor' },
+    { id: 'q-totems', kind: 'opt', value: 'single', name: 'Single totem', price: money(A.totemSingle), desc: 'Truss column with color wash' },
+    { id: 'q-totems', kind: 'opt', value: 'pair', name: 'Pair of totems', price: money(A.totemPair), desc: 'Matching columns that frame the booth' },
+    { id: 'q-tent', kind: 'check', name: 'Outdoor tent', price: money(A.tent), desc: 'Overhead shelter for the DJ setup' }
+  ];
+  var UPTILE = { id: 'q-up', kind: 'check', name: 'Uplighting', price: money(A.uplighting), desc: 'Wireless lights that wash the walls in your colors' };
+  function tileHTML(d, i) {
+    return '<div class="qtile qadd" data-i="' + i + '"><button type="button" class="qadd-main" aria-pressed="false"><span class="qcheck" aria-hidden="true"></span><b>' + esc(d.name) + '</b><em>' + esc(d.desc) + '</em><strong>' + esc(d.price) + '</strong><i class="qpromo"></i></button>'
+      + (d.kind === 'qty' ? '<div class="qstep"><button type="button" data-d="-1" aria-label="One less ' + esc(d.name) + '">&minus;</button><output>0</output><button type="button" data-d="1" aria-label="One more ' + esc(d.name) + '">+</button></div>' : '') + '</div>';
+  }
+  $('q-tiles').innerHTML = TILES.map(tileHTML).join('');
+  $('up-row').innerHTML = tileHTML(UPTILE, 'up');
+  function promoPicked() { var r = form.querySelector('input[name=disc]:checked'); return r && r.value === 'promo' && !$('d-promo').hidden; }
+  function tileDef(el) { var i = el.dataset.i; return i === 'up' ? UPTILE : TILES[+i]; }
+  function tileVal(d) { var e = $(d.id); if (d === UPTILE && promoPicked()) return true; return d.kind === 'check' ? e.checked : d.kind === 'qty' ? +e.value : e.value === d.value; }
+  function setTile(d, v) {
+    var e = $(d.id);
+    if (d.kind === 'check') e.checked = v;
+    else if (d.kind === 'qty') e.value = String(Math.max(0, Math.min(d.max, v)));
+    else e.value = v ? d.value : 'none';
+    e.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function tileClick(e) {
+    var t = e.target.closest('.qadd'); if (!t) return;
+    var d = tileDef(t), step = e.target.closest('[data-d]');
+    if (step) setTile(d, +$(d.id).value + +step.dataset.d);
+    else if (d.kind === 'qty') setTile(d, +$(d.id).value > 0 ? 0 : 1);
+    else if (d === UPTILE && promoPicked()) { $('q-d0').checked = true; setTile(d, false); }
+    else setTile(d, !tileVal(d));
+  }
+  $('q-tiles').onclick = tileClick; $('up-row').onclick = tileClick;
+  function syncTiles(t, pk, promoOn) {
+    [].forEach.call(document.querySelectorAll('.qadd'), function (el) {
+      var d = tileDef(el), v = tileVal(d), on = d.kind === 'qty' ? v > 0 : v;
+      if (d.show) el.hidden = !(t && pk && d.show(t, pk));
+      el.classList.toggle('on', !!on);
+      el.querySelector('.qadd-main').setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (d.kind === 'qty') el.querySelector('output').textContent = v;
+      if (d === UPTILE) el.querySelector('.qpromo').textContent = promoOn ? 'Free with the holiday offer' : '';
+    });
+    [].forEach.call(typesBox.children, function (b) { var on = b.dataset.type === typeSel.value; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  }
   var townSel = $('q-town');
   PRICES.towns.forEach(function (t) { var o = document.createElement('option'); o.value = t[1]; o.textContent = t[0] + (t[1] ? ' (about ' + t[1] + ' miles)' : ' (home base)'); townSel.appendChild(o); });
   var o2 = document.createElement('option'); o2.value = 'other'; o2.textContent = 'Somewhere else (enter miles)'; townSel.appendChild(o2);
@@ -227,7 +281,7 @@
     if (dsel && ((dsel.value === 'promo' && !promoOk) || (dsel.value === 'heroes' && !t.heroes))) { form.querySelector('input[name=disc][value=none]').checked = true; q = read(); r = estimate(q, todayStr()); }
     $('disc-field').hidden = !promoOk && !t.heroes;
     $('q-ld').hidden = $('up-row').hidden && $('disc-field').hidden;
-    $('up-row').querySelector('em').textContent = promoOk ? 'or get it free with the holiday offer below' : '';
+    syncTiles(t, pk, promoOk && q.discount === 'promo');
     renderAvail(q.date);
     var out = $('q-out');
     if (r.call) {
@@ -235,17 +289,19 @@
         ? 'Corporate events are quoted case by case, based on your hours, headcount, venue and what you need for sound and staging.'
         : 'Events more than 100 miles from South Bend are quoted by the trip, including travel days and lodging.') + '</p>'
         + '<div class="qcta"><a class="btn" href="book.html">Request a quote</a><a class="btn ghost" href="tel:2196084119">Call (219) 608-4119</a></div>';
+      $('q-bar-total').textContent = 'Custom quote'; $('q-bar-go').textContent = 'Request a quote';
       last = null; return;
     }
-    var h = '<p class="qlabel">Your estimate</p><div class="qtotal">' + money(r.total) + '</div>';
+    var h = '<p class="qlabel">Your ' + esc(pk.name) + ' estimate</p><div class="qtotal">' + money(r.total) + '</div>';
     if (r.minutes) h += '<p class="qsub">' + timeLabel(q.start) + ' to ' + timeLabel(q.end) + ', ' + hrs(r.minutes) + (q.date ? ', ' + new Date(q.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '') + '</p>';
     h += '<table class="rates qlines">' + r.lines.map(function (l) { return '<tr' + (l.discount ? ' class="disc"' : '') + '><td>' + esc(l.label) + '</td><td>' + (l.travel && !l.amt ? 'Free' : money(l.amt)) + '</td></tr>'; }).join('') + '</table>';
     h += '<p class="qsub">50% retainer locks your date: <b>' + money(r.retainer) + '</b>. The balance is due 14 days before the event.</p>';
     r.notes.forEach(function (n) { h += '<p class="qnote">' + esc(n) + '</p>'; });
     h += '<p class="qdisc">This is an estimate from our posted prices, not a final quote. Final pricing can change after we confirm venue details like load-in, stairs or long carries. Your quote and service agreement set the final price.</p>';
-    h += '<div class="qcta"><a class="btn" href="book.html#estimate" id="q-go">Book with this estimate</a><button type="button" class="btn ghost" id="q-copy">Copy my details</button></div><p class="qsub" id="q-copied" aria-live="polite"></p>'
+    h += '<div class="qcta"><a class="btn" href="book.html#estimate" id="q-go">Book this</a><button type="button" class="btn ghost" id="q-copy">Copy my details</button></div><p class="qsub" id="q-copied" aria-live="polite"></p>'
       + '<p class="qhelp">Booking sends your details to us. We check your date and send your invoice and service agreement. Nothing is charged until you approve the invoice and both of us sign the agreement.</p>';
     out.innerHTML = h;
+    $('q-bar-total').textContent = money(r.total); $('q-bar-go').textContent = 'Review & book';
     last = { q: q, r: r, t: t };
     $('q-copy').onclick = copy;
     $('q-go').onclick = function () { try { sessionStorage.setItem('dj1203-estimate', summary()); } catch (e) {} };
@@ -297,6 +353,7 @@
     moreBtn.classList.toggle('on', open);
     $('q-more-label').textContent = (open ? 'Hide extras' : 'Customize more') + (n ? ' (' + n + ' added)' : '');
   }
+  $('q-bar-go').onclick = function (e) { if (!last) return; e.preventDefault(); $('q-out').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   moreBtn.onclick = function () { more.hidden = !more.hidden; renderMore(); };
   form.addEventListener('change', renderMore);
   typeSel.onchange = function () { renderPkgs(); renderEnd(); update(); };
