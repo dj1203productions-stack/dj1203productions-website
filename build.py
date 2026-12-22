@@ -35,14 +35,14 @@ def shell(page, title, desc, body):
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" aria-label="Menu"><button class="x" id="closeBtn" aria-label="Close menu">&times;</button>
 <img src="assets/logo-headphones.png" alt="" style="height:54px;margin-bottom:6px">
-<h4>Explore</h4>{drawer}{LABS}
+<h4>Explore</h4>{drawer}<a href="quote.html"{" class=on" if page=="quote.html" else ""}>Instant estimate</a>{LABS}
 <h4>Info</h4><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a>
 <a class="btn" href="book.html">Check my date</a>
 <p class="call">Call or text <a href="tel:{TEL}">{PHONE}</a></p></aside>
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-headphones.png" alt="DJ1203 Productions" style="height:62px;margin-bottom:12px"><p>South Bend's hometown DJ. Pro sound, lighting and energy for weddings, school dances, parties and corporate events across South Bend, Fort Wayne and SW Michigan.</p>{socials()}</div>
-<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="blog.html">Blog</a>{LABS}</div>
+<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="quote.html">Instant estimate</a><a href="blog.html">Blog</a>{LABS}</div>
 <div><h5>Info</h5><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
 <div class="contact"><h5>Contact</h5><a href="tel:{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:8px 0 0">South Bend, Indiana<br>Closed Mon &middot; Tue&ndash;Thu 12 pm&ndash;12 am<br>Fri&ndash;Sat 11 am&ndash;12 am &middot; Sun 12&ndash;8 pm</p></div>
 </div><div class="legal">&copy; 2026 DJ1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
@@ -140,7 +140,7 @@ panels = [
   + '<div class="card"><h3>&#128179; Payment policy</h3><p>We don&rsquo;t accept any payment until your invoice is approved and the service agreement is signed by both parties. Please pay only the exact invoiced amount. Any overpayment is applied as a credit toward your event balance. We never refund overpayments by check, wire or gift card, and never send funds to a third party.</p></div>'
   + '<div class="card"><h3>&#128737;&#65039; Fully insured</h3><p>DJ1203 Productions, LLC carries general liability insurance. We&rsquo;re happy to send a Certificate of Insurance to you or your venue. Just ask at least 14 days before your event.</p></div></div>'),
 ]
-packages = (f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Packages &amp; pricing</p><h1>Pick your party</h1><p class="lead">Clear, upfront pricing for every kind of event. Every package includes a live DJ/MC and pro sound. Tap a category to jump to it. Run by Chris and Kelli, and we bring 110% to every client.</p></div></div>
+packages = (f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Packages &amp; pricing</p><h1>Pick your party</h1><p class="lead">Clear, upfront pricing for every kind of event. Every package includes a live DJ/MC and pro sound. Tap a category to jump to it. Run by Chris and Kelli, and we bring 110% to every client.</p><div class="cta"><a class="btn" href="quote.html">Get an instant estimate</a></div></div></div>
 <div class="wrap" style="padding-top:22px"><div class="note"><b>Every package includes</b> a live DJ/MC, 2 PA speakers, 2 subwoofers, a wireless mic, and setup and teardown. We&rsquo;re fully insured, and Hometown Heroes get 10% off.</div></div>
 <div class="tabs"><div class="wrap">""" + "".join(f'<button data-t="{i}">{t}</button>' for i, t, *_ in panels) + "</div></div><div class=wrap>"
  + "".join(f'<div class="panel" id="{i}"><h2>{h}</h2>{f"<p class=lead>{d}</p>" if d else ""}<div style="margin-top:22px">{heroes if i in ("events","weddings","school") else ""}{c}</div>'
@@ -209,7 +209,8 @@ agreement = [
 acc = "".join(f'<details class="acc"><summary>{t}</summary><div class="b"><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></details>' for t, items in agreement)
 book = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Book now</p><h1>Let&rsquo;s check your date</h1><p class="lead">Tell us when, where, what kind of event and how long it runs, and we&rsquo;ll get back to you with availability and pricing.</p></div></div>
 <section style="padding-top:44px"><div class="wrap split" style="align-items:start">
-<div><h2 style="font-size:28px">Event details &amp; booking request</h2><div class="embed"><script src="https://empdj.com/embed.js" defer></script><div data-empdj-form="18a31e40-cfb5-49a4-8c3c-1fb376161943"></div></div></div>
+<div><h2 style="font-size:28px">Event details &amp; booking request</h2><div class="card qhand" id="estimate" hidden><h3>Your estimate</h3><p class="muted">Paste this into the notes on the form below so we see exactly what you picked.</p><pre id="est-text"></pre><button type="button" class="btn sm" id="est-copy">Copy my estimate</button> <span class="qsub" id="est-msg" aria-live="polite"></span></div>
+<script>(function(){{var t;try{{t=sessionStorage.getItem('dj1203-estimate')}}catch(e){{}}if(!t)return;var b=document.getElementById('estimate');document.getElementById('est-text').textContent=t;b.hidden=false;document.getElementById('est-copy').onclick=function(){{var m=document.getElementById('est-msg');function ok(){{m.textContent='Copied'}}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){{m.textContent='Select the text above to copy it'}});else m.textContent='Select the text above to copy it'}}}})();</script><div class="embed"><script src="https://empdj.com/embed.js" defer></script><div data-empdj-form="18a31e40-cfb5-49a4-8c3c-1fb376161943"></div></div></div>
 <div><div class="card contact"><h3>Prefer to talk?</h3><p style="margin-bottom:12px">Call or text anytime. We answer Tuesday through Thursday 12 pm to 12 am, Friday and Saturday 11 am to 12 am, and Sunday 12 pm to 8 pm. Closed Mondays.</p>
 <p style="font-size:22px;font-family:Oswald,sans-serif;margin:0"><a href="tel:{TEL}">{PHONE}</a></p><p style="margin:8px 0 0"><a href="mailto:{EMAIL}">{EMAIL}</a></p>{socials()}</div>
 <div class="card" style="margin-top:16px"><h3>How booking works</h3>{ticks(["Send your event details", "Get your quote and service agreement", "Sign and pay a 50% retainer to lock your date", "Balance due 14 days before the event"])}</div></div></div></section>
@@ -345,6 +346,45 @@ CITY_ALL = [(f"dj-{s}.html", f"{n} DJ for Weddings & Events | DJ1203 Productions
 CITY_DESC = {f"dj-{s}.html": f"{n} DJ for weddings, school dances, parties and corporate events. Pro sound and lighting from DJ1203 Productions, based in South Bend. Weddings from $1,200." for s, n, *_ in CITIES}
 home = home.replace('across Southwest Michigan. The first 25 miles', 'across Southwest Michigan. <br>DJ pages by area: ' + " &middot; ".join(f'<a href="dj-{s}.html">{n}</a>' for s, n, *_ in CITIES) + '.<br>The first 25 miles')
 
+# ---------- QUOTE CALCULATOR ----------
+def qnum(i, label, mx): return f'<label class="qn"><span>{label}</span><select id="{i}">' + "".join(f'<option value="{n}">{n}</option>' for n in range(mx + 1)) + '</select></label>'
+quote = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Instant estimate</p><h1>Price out your event</h1><p class="lead">Pick your event, your hours and where it is. The estimate updates as you go, using the same prices on our <a href="packages.html">packages page</a>.</p></div></div>
+<section style="padding-top:40px"><div class="wrap qgrid">
+<form id="qform" class="qform" autocomplete="off">
+<fieldset><legend><i>1</i>Your event</legend>
+<label class="qf"><span>Type of event</span><select id="q-type"></select></label>
+<div class="qf" id="pkg-field"><span>Package</span><div id="q-pkgs" class="qpkgs"></div></div></fieldset>
+<fieldset><legend><i>2</i>Date &amp; time</legend>
+<div class="qrow"><label class="qf"><span>Event date</span><input type="date" id="q-date"></label>
+<label class="qf"><span>Start time</span><select id="q-start"></select></label>
+<label class="qf"><span>End time</span><select id="q-end"></select></label></div>
+<p class="qavail" id="q-avail" aria-live="polite"></p>
+<p class="qhelp">Package hours are performance time. Setup and teardown happen before and after and don&rsquo;t count against your hours.</p></fieldset>
+<fieldset><legend><i>3</i>Venue</legend>
+<div class="qrow"><label class="qf"><span>Where is it?</span><select id="q-town"></select></label>
+<label class="qf" id="miles-row" hidden><span>Miles from South Bend (46628)</span><input type="number" id="q-miles" min="0" max="500" step="1" inputmode="numeric" placeholder="e.g. 45"></label></div>
+<div class="qrow">{qnum("q-stairs", "Flights of stairs with no elevator", 5).replace('<label class="qn">','<label class="qf">')}
+<label class="qf"><span>Distance from unloading to setup</span><select id="q-carry"></select></label></div>
+<p class="qhelp">Not sure about stairs or the walk in? Leave them at zero. We&rsquo;ll confirm when we visit your venue.</p></fieldset>
+<fieldset><legend><i>4</i>Extras</legend>
+<label class="qc" id="up-row"><input type="checkbox" id="q-up"><span>Uplighting package <b>$300</b> <em></em></span></label>
+<label class="qc" id="ceremony-row" hidden><input type="checkbox" id="q-cer"><span>Ceremony audio <b>$400</b></span></label>
+<label class="qc"><input type="checkbox" id="q-tent"><span>Outdoor tent rental <b>$150</b> <em>if you don&rsquo;t have overhead shelter for us</em></span></label>
+<div class="qrow">{qnum("q-pa", "Extra PA speakers <b>$60 each, $100 a pair</b>", 4)}{qnum("q-sub", "Extra subwoofers <b>$75 each, $125 a pair</b>", 4)}{qnum("q-heads", "Moving head lights <b>$75 each</b>", 6)}
+<label class="qn"><span>Totems <b>$150 single, $275 pair</b></span><select id="q-totems"><option value="none">None</option><option value="single">Single totem</option><option value="pair">Pair of totems</option></select></label></div>
+</fieldset>
+<fieldset id="disc-field"><legend><i>5</i>Discount</legend><p class="qhelp" style="margin:-6px 0 12px">Pick one. Offers can&rsquo;t be combined.</p>
+<label class="qc"><input type="radio" name="disc" value="none" id="q-d0" checked><span>No discount</span></label>
+<label class="qc" id="d-promo"><input type="radio" name="disc" value="promo" id="q-d1"><span>Free uplighting <b>($300 value)</b> <em>Holiday offer for any package booked by Dec 31, 2026</em></span></label>
+<label class="qc" id="d-heroes"><input type="radio" name="disc" value="heroes" id="q-d2"><span>Hometown Heroes, <b>10% off the package</b> <em>For military, first responders, nurses, teachers and truck drivers, on personal events. Show a valid ID or proof of service when you book.</em></span></label>
+</fieldset>
+</form>
+<aside class="qside"><div class="card qcard" id="q-out" aria-live="polite"><p class="muted">Loading your estimate&hellip;</p></div>
+<p class="qhelp" style="margin-top:14px">Questions? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p></aside>
+</div></section>
+<script src="assets/quote.js?v=1"></script>"""
+DESC_QUOTE = "Get an instant DJ price estimate for your wedding, school dance, party or college event in South Bend, Fort Wayne and Southwest Michigan, using DJ1203 Productions' posted prices."
+
 D = "DJ1203 Productions: South Bend DJ for weddings, school dances, parties and corporate events. Pro sound, lighting and upfront pricing."
 DESC = {"index.html": "South Bend DJ for weddings, school dances, parties and corporate events in Mishawaka, Elkhart, Fort Wayne and Southwest Michigan. Pro sound, lighting and upfront pricing.",
         "packages.html": "DJ packages and pricing in South Bend: weddings from $1,200, parties from $600, school dances, college and corporate events. Travel, overtime and policies explained.",
@@ -352,11 +392,11 @@ DESC = {"index.html": "South Bend DJ for weddings, school dances, parties and co
         "about.html": "Meet Chris and Kelli of DJ1203 Productions, South Bend's hometown DJ and event coordinator team, and learn about our Hometown Heroes discount.",
         "book.html": "Check your date with DJ1203 Productions. Send your event details, get a quote and service agreement, and lock in your DJ with a 50% retainer.",
         "shop.html": "DJ1203 Productions merch: hoodies, hats, tees and beanies.",
-        "faq.html": "Answers about travel fees, venue walkthroughs, song requests, clean music, lighting, setup times, overtime and cancellations from DJ1203 Productions in South Bend."}
+        "quote.html": DESC_QUOTE, "faq.html": "Answers about travel fees, venue walkthroughs, song requests, clean music, lighting, setup times, overtime and cancellations from DJ1203 Productions in South Bend."}
 ALL = [("index.html", "South Bend DJ for Weddings & Events | DJ1203 Productions", home), ("packages.html", "DJ Packages & Pricing in South Bend | DJ1203 Productions", packages),
                    ("gallery.html", "Gallery | DJ1203 Productions", gallery), ("about.html", "About | DJ1203 Productions", about),
                    ("book.html", "Book Now | DJ1203 Productions", book), ("shop.html", "Shop Merch | DJ1203 Productions", shop),
-                   ("faq.html", "DJ FAQ: Travel, Setup, Music & Booking | DJ1203 Productions", faq_page), ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms)] + CITY_ALL + BLOG_ALL
+                   ("faq.html", "DJ FAQ: Travel, Setup, Music & Booking | DJ1203 Productions", faq_page), ("privacy.html", "Privacy Policy | DJ1203 Productions", privacy), ("terms.html", "Terms & Conditions | DJ1203 Productions", terms), ("quote.html", "Instant DJ Price Estimate | DJ1203 Productions", quote)] + CITY_ALL + BLOG_ALL
 # ---------- EDM preview (served at /preview/, not indexed) ----------
 import os, re, json
 import shutil; shutil.rmtree("preview", ignore_errors=True)
