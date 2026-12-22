@@ -362,22 +362,26 @@ quote = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">Instant 
 <p class="qhelp">Package hours are performance time. Setup and teardown happen before and after and don&rsquo;t count against your hours.</p></fieldset>
 <fieldset><legend><i>3</i>Venue</legend>
 <div class="qrow"><label class="qf"><span>Where is it?</span><select id="q-town"></select></label>
-<label class="qf" id="miles-row" hidden><span>Miles from South Bend (46628)</span><input type="number" id="q-miles" min="0" max="500" step="1" inputmode="numeric" placeholder="e.g. 45"></label></div>
-<div class="qrow">{qnum("q-stairs", "Flights of stairs with no elevator", 5).replace('<label class="qn">','<label class="qf">')}
-<label class="qf"><span>Distance from unloading to setup</span><select id="q-carry"></select></label></div>
-<p class="qhelp">Not sure about stairs or the walk in? Leave them at zero. We&rsquo;ll confirm when we visit your venue.</p></fieldset>
-<fieldset><legend><i>4</i>Extras</legend>
+<label class="qf" id="miles-row" hidden><span>Miles from South Bend (46628)</span><input type="number" id="q-miles" min="0" max="500" step="1" inputmode="numeric" placeholder="e.g. 45"></label></div></fieldset>
+<fieldset id="q-ld"><legend><i>4</i>Lighting &amp; discount</legend>
 <label class="qc" id="up-row"><input type="checkbox" id="q-up"><span>Uplighting package <b>$300</b> <em></em></span></label>
+<div id="disc-field"><p class="qsub" style="margin:14px 0 10px">Discount: pick one. Offers can&rsquo;t be combined.</p>
+<label class="qc"><input type="radio" name="disc" value="none" id="q-d0" checked><span>No discount</span></label>
+<label class="qc" id="d-promo"><input type="radio" name="disc" value="promo" id="q-d1"><span>Free uplighting <b>($300 value)</b> <em>Holiday offer for any package booked by Dec 31, 2026</em></span></label>
+<label class="qc" id="d-heroes"><input type="radio" name="disc" value="heroes" id="q-d2"><span>Hometown Heroes, <b>10% off the package</b> <em>For military, first responders, nurses, teachers and truck drivers, on personal events. Show a valid ID or proof of service when you book.</em></span></label></div>
+</fieldset>
+<button type="button" class="qmore" id="q-more-btn" aria-expanded="false" aria-controls="q-more"><span id="q-more-label">Customize more</span><small id="q-more-sub">Extra gear, ceremony audio, tent, stairs and load-in</small></button>
+<div id="q-more" hidden>
+<fieldset><legend>Gear &amp; extras</legend>
 <label class="qc" id="ceremony-row" hidden><input type="checkbox" id="q-cer"><span>Ceremony audio <b>$400</b></span></label>
 <label class="qc"><input type="checkbox" id="q-tent"><span>Outdoor tent rental <b>$150</b> <em>if you don&rsquo;t have overhead shelter for us</em></span></label>
 <div class="qrow">{qnum("q-pa", "Extra PA speakers <b>$60 each, $100 a pair</b>", 4)}{qnum("q-sub", "Extra subwoofers <b>$75 each, $125 a pair</b>", 4)}{qnum("q-heads", "Moving head lights <b>$75 each</b>", 6)}
-<label class="qn"><span>Totems <b>$150 single, $275 pair</b></span><select id="q-totems"><option value="none">None</option><option value="single">Single totem</option><option value="pair">Pair of totems</option></select></label></div>
-</fieldset>
-<fieldset id="disc-field"><legend><i>5</i>Discount</legend><p class="qhelp" style="margin:-6px 0 12px">Pick one. Offers can&rsquo;t be combined.</p>
-<label class="qc"><input type="radio" name="disc" value="none" id="q-d0" checked><span>No discount</span></label>
-<label class="qc" id="d-promo"><input type="radio" name="disc" value="promo" id="q-d1"><span>Free uplighting <b>($300 value)</b> <em>Holiday offer for any package booked by Dec 31, 2026</em></span></label>
-<label class="qc" id="d-heroes"><input type="radio" name="disc" value="heroes" id="q-d2"><span>Hometown Heroes, <b>10% off the package</b> <em>For military, first responders, nurses, teachers and truck drivers, on personal events. Show a valid ID or proof of service when you book.</em></span></label>
-</fieldset>
+<label class="qn"><span>Totems <b>$150 single, $275 pair</b></span><select id="q-totems"><option value="none">None</option><option value="single">Single totem</option><option value="pair">Pair of totems</option></select></label></div></fieldset>
+<fieldset><legend>Stairs &amp; load-in</legend>
+<div class="qrow">{qnum("q-stairs", "Flights of stairs with no elevator", 5).replace('<label class="qn">','<label class="qf">')}
+<label class="qf"><span>Distance from unloading to setup</span><select id="q-carry"></select></label></div>
+<p class="qhelp">Not sure? Leave these at zero. We&rsquo;ll confirm when we visit your venue.</p></fieldset>
+</div>
 </form>
 <aside class="qside"><div class="card qcard" id="q-out" aria-live="polite"><p class="muted">Loading your estimate&hellip;</p></div>
 <p class="qhelp" style="margin-top:14px">Questions? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p></aside>

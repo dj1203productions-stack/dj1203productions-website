@@ -226,6 +226,7 @@
     var dsel = form.querySelector('input[name=disc]:checked');
     if (dsel && ((dsel.value === 'promo' && !promoOk) || (dsel.value === 'heroes' && !t.heroes))) { form.querySelector('input[name=disc][value=none]').checked = true; q = read(); r = estimate(q, todayStr()); }
     $('disc-field').hidden = !promoOk && !t.heroes;
+    $('q-ld').hidden = $('up-row').hidden && $('disc-field').hidden;
     $('up-row').querySelector('em').textContent = promoOk ? 'or get it free with the holiday offer below' : '';
     renderAvail(q.date);
     var out = $('q-out');
@@ -281,6 +282,23 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
     function fallback() { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { $('q-copied').textContent = 'Copy didn\u2019t work here. Your details are on screen.'; } ta.remove(); }
   }
+  var moreBtn = $('q-more-btn'), more = $('q-more');
+  function moreCount() {
+    var n = 0;
+    if (+$('q-stairs').value > 0) n++; if (carrySel.value !== 'none') n++;
+    if (+$('q-pa').value > 0) n++; if (+$('q-sub').value > 0) n++; if (+$('q-heads').value > 0) n++;
+    if ($('q-totems').value !== 'none') n++; if ($('q-tent').checked) n++;
+    if ($('q-cer').checked && !$('ceremony-row').hidden) n++;
+    return n;
+  }
+  function renderMore() {
+    var open = !more.hidden, n = moreCount();
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    moreBtn.classList.toggle('on', open);
+    $('q-more-label').textContent = (open ? 'Hide extras' : 'Customize more') + (n ? ' (' + n + ' added)' : '');
+  }
+  moreBtn.onclick = function () { more.hidden = !more.hidden; renderMore(); };
+  form.addEventListener('change', renderMore);
   typeSel.onchange = function () { renderPkgs(); renderEnd(); update(); };
   $('q-pkgs').onchange = function () { renderEnd(); update(); };
   $('q-start').onchange = function () { renderEnd(); update(); };

@@ -94,3 +94,14 @@ a[href^="tel:"]{white-space:nowrap}
 .qhand{margin:0 0 18px}.qhand pre{white-space:pre-wrap;font:14px/1.5 Inter,system-ui,sans-serif;color:#dce4ee;background:#07090d;border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0 12px}
 .qavail{font-size:15px;margin:2px 0 0;min-height:0}
 .qavail.ok{color:#7fd8a6}.qavail.no{color:#f0b37e}
+.qmore{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:4px 0 22px;padding:14px 16px 14px 44px;position:relative;background:transparent;color:var(--text);border:1px dashed #3a4658;border-radius:8px;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.qmore:before,.qmore:after{content:"";position:absolute;left:18px;top:24px;width:14px;height:2px;background:var(--teal);transition:transform .2s}
+.qmore:after{transform:rotate(90deg)}
+.qmore.on:after{transform:rotate(0)}
+.qmore span{font-family:Oswald,Impact,sans-serif;font-size:20px;font-weight:600}
+.qmore small{color:var(--muted);font-size:14.5px}
+.qmore:hover{border-color:var(--teal)}
+.qmore:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#q-more fieldset:first-child{border-top:0;padding-top:0}
+#q-more legend{font-size:19px}
+@media (prefers-reduced-motion:reduce){.qmore:before,.qmore:after{transition:none}}
