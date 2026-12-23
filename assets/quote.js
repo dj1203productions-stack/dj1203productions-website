@@ -138,7 +138,7 @@
       out.discount = 'promo';
     } else if (q.discount === 'heroes' && t.heroes) {
       out.lines.push({ label: 'Hometown Heroes, 10% off the package', amt: -Math.round(base * PRICES.heroesPct) / 100, discount: true });
-      out.notes.push('Bring a valid ID or proof of service when you book.');
+      out.notes.push('Just show a valid ID or proof of service when you book. We don\u2019t copy, save or keep your ID or any of its details.');
       out.discount = 'heroes';
     }
 
