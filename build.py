@@ -127,7 +127,7 @@ panels = [
  ("corporate", "Corporate", "Corporate events", "",
   '<div class="grid g2">' + pkg("Corporate Events", "Custom quote", "Priced case by case", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging", "Send your date, hours, headcount and venue and we&rsquo;ll send your quote"], None, "Request a corporate quote") + '</div>'),
  ("addons", "Add-ons", "Add-ons &amp; upgrades", "Add to any package.",
-  '<div class="grid g2"><div class="card"><h3>Upgrades</h3>' + rates([("Ceremony audio", "$300"), ("Uplighting package", "$300"), ("Additional PA speaker", "$60 each / $100 pair"),
+  '<div class="grid g2"><div class="card"><h3>Upgrades</h3>' + rates([("Ceremony audio", "$300"), ("Uplighting package", "$300"), ("Big Room Sound (2 extra PA speakers and 2 extra subwoofers)", "$200"), ("Additional PA speaker", "$60 each / $100 pair"),
    ("Additional subwoofer", "$75 each / $125 pair"), ("Moving head light", "$75 each"), ("Outdoor tent rental", "$150")])
   + '</div><div class="card"><h3>Lighting, explained</h3>' + rates([("Simple lighting", "A Chauvet GigBAR or equivalent lighting bar"), ("Uplighting", "Wireless LED lights around the room that wash the walls in your colors"), ("Totem towers", "Aluminum truss columns that frame the DJ booth and dance floor"), ("Moving heads", "Lights that sweep beams across the dance floor")]) + '</div><div class="card"><h3>Totems &amp; lighting columns</h3><p>Clean, modern aluminum truss totems that frame your DJ booth and dance floor, with professional setup and teardown.</p>'
   + rates([("Single totem (static or color-changing wash)", "$150"), ("Pair of matching totems", "$275"), ("Moving head upgrade (beams, gobos, motion)", "+$75 per fixture")]) + '</div></div>'),
