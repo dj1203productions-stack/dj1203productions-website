@@ -110,7 +110,7 @@ def rates(rows): return '<table class="rates">' + "".join(f"<tr><td>{a}</td><td>
 heroes = '<div class="note"><b>Hometown Heroes:</b> 10% off personal events for military, first responders, nurses, teachers and truck drivers. One offer per booking, so you get whichever is worth more. <a href="about.html#heroes">Details</a></div>'
 panels = [
  ("events", "Events", "Standard events", "Birthdays, holiday parties, family gatherings and more.",
-  '<div class="grid g3">' + pkg("Standard Event", "$600", "Up to 3 hours", simple, "Starting point") + '</div>'),
+  '<div class="grid g3">' + pkg("Standard Event", "$600", "Up to 3 hours", simple, "Starting point") + pkg("Grad Party", "$850", "4 hours", simple) + '</div>'),
  ("school", "School &amp; Youth", "School, church &amp; youth", "All school and youth events use clean, radio&#8209;friendly music.",
   '<div class="grid g3">' + pkg("Elementary", "$700", "Up to 3 hours", choice) + pkg("Church Dance", "$700", "Up to 3 hours", choice)
   + pkg("Middle School", "$1,000", "3 hours", full) + pkg("High School", "$1,300", "3 hours", full)
@@ -123,7 +123,7 @@ panels = [
   + pkg("Platinum", "$2,000", "6 hours", full, "Most popular")
   + pkg("All-Day Wedding", "$2,500", "Up to 10 hours, ceremony through last dance", base + ["Ceremony audio"] + full[4:], "Best value") + '</div>'),
  ("quince", "Quincea&ntilde;eras", "Quincea&ntilde;eras", "",
-  '<div class="grid g2">' + pkg("Quincea&ntilde;era", "$1,300", "4 hours", ["Full DJ service", "2 PA speakers", "2 subwoofers", "Wireless mic", "Grand entrance music", "Special dances (father&ndash;daughter, court and more)"]) + '</div>'),
+  '<div class="grid g2">' + pkg("Quincea&ntilde;era", "$1,200", "5 hours", ["Full DJ service", "2 PA speakers", "2 subwoofers", "Wireless mic", "Grand entrance music", "Special dances (father&ndash;daughter, court and more)"]) + '</div>'),
  ("corporate", "Corporate", "Corporate events", "",
   '<div class="grid g2">' + pkg("Corporate Events", "Custom quote", "Priced case by case", ["Custom quotes based on scope", "Conference sound &amp; mics", "Event lighting &amp; staging", "Send your date, hours, headcount and venue and we&rsquo;ll send your quote"], None, "Request a corporate quote") + '</div>'),
  ("addons", "Add-ons", "Add-ons &amp; upgrades", "Add to any package.",
