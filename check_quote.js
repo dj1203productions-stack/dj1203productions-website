@@ -73,7 +73,7 @@ eq({ type: 'party', pkg: 'standard-event', date: '2027-07-04', start: 1140, end:
 eq({ type: 'party', pkg: 'standard-event', date: '2027-11-24', start: 1140, end: 1320, miles: 0 }, 600, 'day before Thanksgiving: no holiday');
 // add-ons and pair pricing
 ok(Q.pairPrice(1, 60, 100) === 60 && Q.pairPrice(2, 60, 100) === 100 && Q.pairPrice(3, 60, 100) === 160 && Q.pairPrice(4, 60, 100) === 200, 'PA pair pricing');
-eq({ type: 'wedding', pkg: 'standard', date: '2027-06-12', start: 1080, end: 1440, miles: 0, uplighting: true, ceremony: true, pa: 3, sub: 2, heads: 2, totems: 'pair', tent: true }, 1500 + 300 + 400 + 160 + 125 + 150 + 275 + 150, 'all add-ons');
+eq({ type: 'wedding', pkg: 'standard', date: '2027-06-12', start: 1080, end: 1440, miles: 0, uplighting: true, ceremony: true, pa: 3, sub: 2, heads: 2, totems: 'pair', tent: true }, 1500 + 300 + 300 + 160 + 125 + 150 + 275 + 150, 'all add-ons');
 eq({ type: 'wedding', pkg: 'platinum', date: '2027-06-12', start: 1080, end: 1440, miles: 0, uplighting: true }, 2000, 'platinum already has uplighting');
 eq({ type: 'wedding', pkg: 'all-day', date: '2027-06-12', start: 720, end: 1320, miles: 0, ceremony: true }, 2500, 'all-day already has ceremony audio');
 eq({ type: 'party', pkg: 'standard-event', date: '2027-06-12', start: 1140, end: 1320, miles: 0, ceremony: true }, 600, 'ceremony only for weddings');

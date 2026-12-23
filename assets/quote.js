@@ -8,10 +8,10 @@
       { id: 'party', name: 'Birthday, holiday or private party', heroes: true, pkgs: [
         { id: 'standard-event', name: 'Standard Event', price: 600, hours: 3, upto: true, light: SIMPLE }] },
       { id: 'wedding', name: 'Wedding', heroes: true, rush: true, ceremony: true, pkgs: [
-        { id: 'value', name: 'Value', price: 1200, hours: 5, light: SIMPLE },
-        { id: 'standard', name: 'Standard', price: 1500, hours: 6, light: SIMPLE },
-        { id: 'platinum', name: 'Platinum', price: 2000, hours: 6, light: FULL },
-        { id: 'all-day', name: 'All-Day Wedding', price: 2500, hours: 10, upto: true, light: FULL, ceremonyIncluded: true }] },
+        { id: 'value', name: 'First Dance', price: 1200, hours: 5, light: SIMPLE },
+        { id: 'standard', name: 'Celebration', price: 1500, hours: 6, light: SIMPLE },
+        { id: 'platinum', name: 'Signature', price: 2000, hours: 6, light: FULL },
+        { id: 'all-day', name: 'Grand Affair', price: 2500, hours: 10, upto: true, light: FULL, ceremonyIncluded: true }] },
       { id: 'school', name: 'School, church or youth dance', pkgs: [
         { id: 'elementary', name: 'Elementary', price: 700, hours: 3, upto: true, light: CHOICE },
         { id: 'church', name: 'Church Dance', price: 700, hours: 3, upto: true, light: CHOICE },
@@ -33,7 +33,7 @@
     stairsPerFlight: 50,
     carry: [ { id: 'none', label: 'Under 100 ft', fee: 0 }, { id: '100', label: '100 to 250 ft', fee: 75 },
              { id: '250', label: '250 to 500 ft', fee: 150 }, { id: '500', label: '500 ft or more', fee: 250 } ],
-    addons: { uplighting: 300, ceremony: 400, paEach: 60, paPair: 100, subEach: 75, subPair: 125,
+    addons: { uplighting: 300, ceremony: 300, paEach: 60, paPair: 100, subEach: 75, subPair: 125,
               movingHead: 75, totemSingle: 150, totemPair: 275, tent: 150 },
     rushFee: 100, rushDays: 14, fullPayDays: 30,
     heroesPct: 10,
