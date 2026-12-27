@@ -27,7 +27,7 @@ def shell(page, title, desc, body):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=2"></head>
 <body class="nojs">
-<div class="promo" id="promo"><b>Free uplighting ($300 value)</b> with any package booked by Dec 31, 2026. <a href="book.html">Book now</a></div>
+<div class="promo" id="promo"><b>Planning a school dance or prom?</b> Book by February 28 and save 10%. <a href="packages.html#school">See school packages</a></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html" aria-label="DJ1203 Productions home"><img src="assets/logo-headphones.png" alt="DJ1203 Productions"></a>
 <nav class="top">{top}<a class="btn sm tl" href="book.html">Book Now</a><button class="menu-btn" id="menuBtn" aria-label="Open menu"><i></i>Menu</button></nav>
@@ -52,7 +52,7 @@ document.body.classList.remove('nojs');
 var b=document.body;function nav(o){{b.classList.toggle('nav',o)}}
 document.getElementById('menuBtn').onclick=function(){{nav(true)}};document.getElementById('closeBtn').onclick=function(){{nav(false)}};document.getElementById('scrim').onclick=function(){{nav(false)}};
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{nav(false);lb.classList.remove('on')}}}});
-if(new Date()>new Date('2027-01-01T00:00:00'))document.getElementById('promo').innerHTML='Hometown Heroes &#127894;&#65039; <b>10% off</b> for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes" style="color:#fff">Details &rarr;</a>';
+if(new Date()>=new Date('2027-03-01T00:00:00-05:00')){{var sp=document.getElementById('schoolPromo');if(sp)sp.remove();document.getElementById('promo').innerHTML='Hometown Heroes &#127894;&#65039; <b>10% off</b> for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes" style="color:#fff">Details &rarr;</a>'}};
 var tabs=document.querySelectorAll('.tabs button');function show(id){{tabs.forEach(function(t){{t.classList.toggle('on',t.dataset.t===id);if(t.dataset.t===id)t.scrollIntoView({{block:'nearest',inline:'center'}})}});document.querySelectorAll('.panel').forEach(function(p){{p.classList.toggle('on',p.id===id)}})}}
 tabs.forEach(function(t){{t.onclick=function(){{show(t.dataset.t);history.replaceState(null,'','#'+t.dataset.t);window.scrollTo({{top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'}})}}}});
 if(tabs.length){{var h=location.hash.slice(1);show(document.getElementById(h)&&document.getElementById(h).classList.contains('panel')?h:tabs[0].dataset.t)}}
@@ -112,7 +112,10 @@ panels = [
  ("events", "Events", "Standard events", "Birthdays, holiday parties, family gatherings and more.",
   '<div class="grid g3">' + pkg("Standard Event", "$600", "Up to 3 hours", simple, "Starting point") + pkg("Grad Party", "$850", "4 hours", simple) + '</div>'),
  ("school", "School &amp; Youth", "School, church &amp; youth", "All school and youth events use clean, radio&#8209;friendly music.",
-  '<div class="grid g3">' + pkg("Elementary", "$700", "Up to 3 hours", choice) + pkg("Church Dance", "$700", "Up to 3 hours", choice)
+  '<div class="note" id="schoolPromo"><b>Book by February 28 and save 10%.</b> Good on Middle School, High School, Prom and Homecoming packages for any 2027 date. Applies to the package price only and can&rsquo;t be combined with other offers. Your booking is set once the agreement is signed and the retainer is paid.'
+  + rates([("Middle School", "$1,000 &rarr; <b>$900</b>"), ("High School", "$1,300 &rarr; <b>$1,170</b>"), ("Prom / Homecoming (2 hours)", "$1,250 &rarr; <b>$1,125</b>"), ("Prom / Homecoming (4 hours)", "$1,500 &rarr; <b>$1,350</b>")]) + '</div>'
+  + '<div class="grid g3">' + pkg("Elementary", "$700", "Up to 3 hours", choice) + pkg("Church Dance", "$700", "Up to 3 hours", choice)
+  + pkg("Small School Dance", "$700", "Up to 3 hours, middle and high school dances under 100 guests", choice + ["Proms and homecomings are booked under their own packages"])
   + pkg("Middle School", "$1,000", "3 hours", full) + pkg("High School", "$1,300", "3 hours", full)
   + pkg("Prom / Homecoming (2 hours)", "$1,250", "2 hours", full) + pkg("Prom / Homecoming (4 hours)", "$1,500", "4 hours", full, "Most popular") + '</div>'),
  ("college", "College", "College events", "Every college package includes DJ/MC, 2 PA speakers, 2 subwoofers, wireless mic, full production lighting, wireless uplighting, totem towers and 2 moving head lights.",
@@ -184,7 +187,7 @@ about = f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">About DJ
 <section class="alt"><div class="wrap split"><div class="photo"><img src="assets/photos/booth-setup.jpg" alt="DJ1203 booth with the neon placard banner" style="aspect-ratio:4/5"></div>
 <div><p class="eyebrow" id="heroes">Hometown Heroes</p><h2>Thank you for what you do</h2><p class="muted">We proudly offer 10% off any base package to the people who keep our communities running:</p>
 {ticks(["Active-duty and retired military, Guard and Reserve", "First responders: police, fire and EMS", "Nurses", "Teachers", "Truck drivers"])}
-<p class="muted" style="margin-top:14px">Just show a valid ID or proof of service when you book, such as a Military ID, DD&#8209;214, department or employer ID, school ID or CDL. Applies only to personal events you book for yourself, not to schools, organizations or companies. One offer per booking: it can&rsquo;t be combined with other promotions, such as the free uplighting offer, and you get whichever is worth more.</p>
+<p class="muted" style="margin-top:14px">Just show a valid ID or proof of service when you book, such as a Military ID, DD&#8209;214, department or employer ID, school ID or CDL. Applies only to personal events you book for yourself, not to schools, organizations or companies. One offer per booking: it can&rsquo;t be combined with other promotions, and you get whichever is worth more.</p>
 <div class="cta"><a class="btn" href="book.html">Book with your discount</a></div></div></div></section>"""
 
 # ---------- BOOK ----------
@@ -202,7 +205,7 @@ agreement = [
  ("&#128737;&#65039; Liability &amp; insurance", ["Client holds DJ1203 Productions harmless for claims arising from guests, venue issues, weather or circumstances beyond our control.", "DJ1203 Productions carries general liability insurance and will provide a Certificate of Insurance on request. Please request it at least 14 days before the event."]),
  ("&#128274; Safety, security &amp; conduct", ["Client must maintain adequate security before, during and after the event.", "Client is responsible for theft, vandalism or damage caused by guests, attendees or venue staff, including dropped microphones.", "If threats, violence or unsafe conditions occur, the DJ may stop immediately and will allow up to 30 minutes for resolution before deciding whether to resume.", "Client remains responsible for full payment and any damages."]),
  ("&#128084; DJ dress code", ["Weddings &amp; formal: dress pants, dress shoes, button-down shirt; optional tie/blazer.", "Corporate: business-casual or business-professional.", "School / youth / casual: clean, professional casual; branded apparel allowed.", "Outdoor: weather-appropriate clothing."]),
- ("&#127894;&#65039; Hometown Heroes discount", ["10% off any base package for active or retired military, police, fire, EMS, nurses, teachers and truck drivers, on personal events you book for yourself (not schools, organizations or companies). Proof may be requested. It can&rsquo;t be combined with other promotions, such as free uplighting. You get whichever is worth more."]),
+ ("&#127894;&#65039; Hometown Heroes discount", ["10% off any base package for active or retired military, police, fire, EMS, nurses, teachers and truck drivers, on personal events you book for yourself (not schools, organizations or companies). Proof may be requested. It can&rsquo;t be combined with other promotions. You get whichever is worth more."]),
  ("&#128248; Media release", ["Clients choose whether DJ1203 Productions may use photos or video clips from the event for promotional purposes."]),
  ("&#128394;&#65039; Full contract &amp; signatures", ["The full contract comes with your quote. It must be signed along with the retainer to officially secure your event date.", "If the client is under 18, a parent or legal guardian must also sign and accepts responsibility for payment and all obligations."]),
 ]

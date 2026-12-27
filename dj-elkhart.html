@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=2"><link rel="stylesheet" href="assets/site-edm.css"></head>
 <body class="nojs">
-<div class="promo" id="promo"><b>Free uplighting ($300 value)</b> with any package booked by Dec 31, 2026. <a href="book.html">Book now</a></div>
+<div class="promo" id="promo"><b>Planning a school dance or prom?</b> Book by February 28 and save 10%. <a href="packages.html#school">See school packages</a></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html" aria-label="DJ1203 Productions home"><img src="assets/logo-headphones.png" alt="DJ1203 Productions"></a>
 <nav class="top"><a class="tl" href="packages.html">Packages & Pricing</a><a class="tl" href="gallery.html">Gallery</a><a class="tl" href="about.html">About</a><a class="tl" href="shop.html">Shop</a><a class="btn sm tl" href="book.html">Book Now</a><button class="menu-btn" id="menuBtn" aria-label="Open menu"><i></i>Menu</button></nav>
@@ -40,7 +40,7 @@ document.body.classList.remove('nojs');
 var b=document.body;function nav(o){b.classList.toggle('nav',o)}
 document.getElementById('menuBtn').onclick=function(){nav(true)};document.getElementById('closeBtn').onclick=function(){nav(false)};document.getElementById('scrim').onclick=function(){nav(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){nav(false);lb.classList.remove('on')}});
-if(new Date()>new Date('2027-01-01T00:00:00'))document.getElementById('promo').innerHTML='Hometown Heroes &#127894;&#65039; <b>10% off</b> for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes" style="color:#fff">Details</a>';
+if(new Date()>=new Date('2027-03-01T00:00:00-05:00')){var sp=document.getElementById('schoolPromo');if(sp)sp.remove();document.getElementById('promo').innerHTML='Hometown Heroes &#127894;&#65039; <b>10% off</b> for military, first responders, nurses, teachers and truck drivers. <a href="about.html#heroes" style="color:#fff">Details</a>'};
 var tabs=document.querySelectorAll('.tabs button');function show(id){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.t===id);if(t.dataset.t===id)t.scrollIntoView({block:'nearest',inline:'center'})});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)})}
 tabs.forEach(function(t){t.onclick=function(){show(t.dataset.t);history.replaceState(null,'','#'+t.dataset.t);window.scrollTo({top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'})}});
 if(tabs.length){var h=location.hash.slice(1);show(document.getElementById(h)&&document.getElementById(h).classList.contains('panel')?h:tabs[0].dataset.t)}
