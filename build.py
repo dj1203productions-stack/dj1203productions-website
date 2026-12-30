@@ -303,7 +303,7 @@ POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the da
 <ul class="ticks"><li>Book a walkthrough. We visit the venue with you before your event to learn the layout, where we set up, and where we load in and out. It&rsquo;s included in your travel fee.</li><li>Think about the room. Older buildings have smaller rooms and sound that carries differently, so we set the speakers and volume to fill the space without overpowering your guests.</li><li>Pick a color theme. Uplighting can match your decor and makes photos look incredible against the woodwork.</li></ul>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-castle-night.jpg" alt="Henderson Castle in Kalamazoo lit up at night" style="aspect-ratio:16/9;object-fit:cover"></div>
 <h2>Getting to Kalamazoo</h2>
-<p>We&rsquo;re based in South Bend, about 70 miles from Kalamazoo, so the travel fee is $300, and that covers your venue walkthrough too. See our <a href="dj-kalamazoo.html">Kalamazoo DJ page</a> for more, or check out the <a href="gallery.html">gallery</a> for more photos and video from Henderson Castle.</p>
+<p>We&rsquo;re based in South Bend, about 70 miles from Kalamazoo. See our <a href="dj-kalamazoo.html">Kalamazoo DJ page</a> for more, or check out the <a href="gallery.html">gallery</a> for more photos and video from Henderson Castle.</p>
 <p><b>Planning an event at Henderson Castle or anywhere in Southwest Michigan?</b> <a href="book.html">Check your date</a> and we&rsquo;ll get back to you with availability and a quote.</p>""")]
 def post_page(title, date, body):
     return f"""<div class="page-hero"><div class="wrap" style="max-width:860px"><p class="eyebrow"><a href="blog.html">Blog</a> &middot; {date}</p><h1>{title}</h1></div></div>
