@@ -298,6 +298,7 @@ POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the da
 <p>Historic venues have character you can&rsquo;t fake. The rooms at Henderson Castle are full of detail, so lighting matters more than usual. Warm uplighting on the walls brings out the woodwork, and moving heads and beams make the dance floor pop without fighting the room. We run all of our lighting through SoundSwitch, so it moves with the music all night.</p>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-pink.jpg" alt="Mixing under pink lighting at Henderson Castle" style="aspect-ratio:16/9;object-fit:cover"></div>
 <h2>Planning a party or wedding at Henderson Castle?</h2>
+<p>Henderson Castle is one of the venues we&rsquo;ve played. You can see the rooms and ask about dates on the <a href="https://www.hendersoncastle.com/" target="_blank" rel="noopener">Henderson Castle website</a>.</p>
 <p>A few things we&rsquo;d tell any client booking a historic venue like this:</p>
 <ul class="ticks"><li>Book a walkthrough. We visit the venue with you before your event to learn the layout, where we set up, and where we load in and out. It&rsquo;s included in your travel fee.</li><li>Think about the room. Older buildings have smaller rooms and sound that carries differently, so we set the speakers and volume to fill the space without overpowering your guests.</li><li>Ask about fog and haze. Some historic venues limit them because of smoke detectors, so we always check first.</li><li>Pick a color theme. Uplighting can match your decor and makes photos look incredible against the woodwork.</li></ul>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-castle-night.jpg" alt="Henderson Castle in Kalamazoo lit up at night" style="aspect-ratio:16/9;object-fit:cover"></div>
@@ -327,7 +328,7 @@ CITIES = [
  ("culver", "Culver", "about 40 miles", "$150 (26&ndash;50 miles)",
   "We've played Culver for school events and dances, and we're happy to come back for weddings, formals, graduation parties and lake-season celebrations."),
  ("kalamazoo", "Kalamazoo", "about 70 miles", "$300 (51&ndash;75 miles)",
-  "We DJ in Kalamazoo and across Southwest Michigan, including events at Henderson Castle. Weddings, birthdays, college events and parties get full production sound and lighting."),
+  "We DJ in Kalamazoo and across Southwest Michigan, including events at <a href='https://www.hendersoncastle.com/' target='_blank' rel='noopener'>Henderson Castle</a>. Weddings, birthdays, college events and parties get full production sound and lighting."),
  ("fort-wayne", "Fort Wayne", "about 90 miles", "$450 (76&ndash;100 miles)",
   "We travel to Fort Wayne for weddings, retail and store events, corporate parties and private celebrations. Tell us your venue and hours, and we'll quote it with travel included."),
 ]
