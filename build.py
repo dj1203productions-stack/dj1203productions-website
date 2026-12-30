@@ -10,13 +10,13 @@ SOCIAL = [("Facebook", "https://www.facebook.com/DJ1203Productions"), ("Instagra
           ("X", "https://x.com/dj1203078"), ("Yelp", YELP), ("Linktree", "https://linktr.ee/dj1203productions")]
 LABS = '<a href="https://dj1203labs.com" target="_blank" rel="noopener">DJ1203 Labs &#8599;</a>'
 PAGES = [("index.html", "Home"), ("packages.html", "Packages & Pricing"), ("gallery.html", "Gallery"),
-         ("about.html", "About"), ("book.html", "Book Now"), ("shop.html", "Shop")]
+         ("about.html", "About"), ("book.html", "Book Now"), ("shop.html", "Shop"), ("blog.html", "Blog")]
 
 def ticks(items): return '<ul class="ticks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 def socials(): return '<div class="socials">' + "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL) + "</div>"
 
 def shell(page, title, desc, body):
-    top = "".join(f'<a class="tl{" on" if f==page else ""}" href="{f}">{n}</a>' for f, n in PAGES[1:4]+PAGES[5:6])
+    top = "".join(f'<a class="tl{" on" if f==page else ""}" href="{f}">{n}</a>' for f, n in PAGES[1:4]+PAGES[5:7])
     drawer = "".join(f'<a href="{f}"{" class=on" if f==page else ""}>{n}</a>' for f, n in PAGES)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,7 @@ def shell(page, title, desc, body):
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-headphones.png" alt="DJ1203 Productions" style="height:62px;margin-bottom:12px"><p>South Bend's hometown DJ. Pro sound, lighting and energy for weddings, school dances, parties and corporate events across South Bend, Fort Wayne and SW Michigan.</p>{socials()}</div>
-<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="blog.html">Blog</a>{LABS}</div>
+<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}{LABS}</div>
 <div><h5>Info</h5><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
 <div class="contact"><h5>Contact</h5><a href="tel:{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:8px 0 0">South Bend, Indiana<br>Closed Mon &middot; Tue&ndash;Thu 12 pm&ndash;12 am<br>Fri&ndash;Sat 11 am&ndash;12 am &middot; Sun 12&ndash;8 pm</p></div>
 </div><div class="legal">&copy; 2026 DJ1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
