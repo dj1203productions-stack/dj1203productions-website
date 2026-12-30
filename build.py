@@ -10,13 +10,13 @@ SOCIAL = [("Facebook", "https://www.facebook.com/DJ1203Productions"), ("Instagra
           ("X", "https://x.com/dj1203078"), ("Yelp", YELP), ("Linktree", "https://linktr.ee/dj1203productions")]
 LABS = '<a href="https://dj1203labs.com" target="_blank" rel="noopener">DJ1203 Labs &#8599;</a>'
 PAGES = [("index.html", "Home"), ("packages.html", "Packages & Pricing"), ("gallery.html", "Gallery"),
-         ("about.html", "About"), ("book.html", "Book Now"), ("shop.html", "Shop")]
+         ("about.html", "About"), ("book.html", "Book Now"), ("shop.html", "Shop"), ("blog.html", "Blog")]
 
 def ticks(items): return '<ul class="ticks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 def socials(): return '<div class="socials">' + "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL) + "</div>"
 
 def shell(page, title, desc, body):
-    top = "".join(f'<a class="tl{" on" if f==page else ""}" href="{f}">{n}</a>' for f, n in PAGES[1:4]+PAGES[5:6])
+    top = "".join(f'<a class="tl{" on" if f==page else ""}" href="{f}">{n}</a>' for f, n in PAGES[1:4]+PAGES[5:7])
     drawer = "".join(f'<a href="{f}"{" class=on" if f==page else ""}>{n}</a>' for f, n in PAGES)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,7 @@ def shell(page, title, desc, body):
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-headphones.png" alt="DJ1203 Productions" style="height:62px;margin-bottom:12px"><p>South Bend's hometown DJ. Pro sound, lighting and energy for weddings, school dances, parties and corporate events across South Bend, Fort Wayne and SW Michigan.</p>{socials()}</div>
-<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}<a href="blog.html">Blog</a>{LABS}</div>
+<div><h5>Explore</h5>{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}{LABS}</div>
 <div><h5>Info</h5><a href="faq.html">FAQ</a><a href="packages.html#policies">Travel &amp; policies</a><a href="book.html#agreement">Service agreement</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a></div>
 <div class="contact"><h5>Contact</h5><a href="tel:{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:8px 0 0">South Bend, Indiana<br>Closed Mon &middot; Tue&ndash;Thu 12 pm&ndash;12 am<br>Fri&ndash;Sat 11 am&ndash;12 am &middot; Sun 12&ndash;8 pm</p></div>
 </div><div class="legal">&copy; 2026 DJ1203 Productions, LLC. All rights reserved. Fully insured.</div></div></footer>
@@ -300,10 +300,10 @@ POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the da
 <h2>Planning a party or wedding at Henderson Castle?</h2>
 <p>Henderson Castle is one of the venues we&rsquo;ve played. You can see the rooms and ask about dates on the <a href="https://www.hendersoncastle.com/" target="_blank" rel="noopener">Henderson Castle website</a>.</p>
 <p>A few things we&rsquo;d tell any client booking a historic venue like this:</p>
-<ul class="ticks"><li>Book a walkthrough. We visit the venue with you before your event to learn the layout, where we set up, and where we load in and out. It&rsquo;s included in your travel fee.</li><li>Think about the room. Older buildings have smaller rooms and sound that carries differently, so we set the speakers and volume to fill the space without overpowering your guests.</li><li>Pick a color theme. Uplighting can match your decor and makes photos look incredible against the woodwork.</li></ul>
+<ul class="ticks"><li>Book a walkthrough. We visit the venue with you before your event to learn the layout, where we set up, and where we load in and out.</li><li>Think about the room. Older buildings have smaller rooms and sound that carries differently, so we set the speakers and volume to fill the space without overpowering your guests.</li><li>Pick a color theme. Uplighting can match your decor and makes photos look incredible against the woodwork.</li></ul>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-castle-night.jpg" alt="Henderson Castle in Kalamazoo lit up at night" style="aspect-ratio:16/9;object-fit:cover"></div>
 <h2>Getting to Kalamazoo</h2>
-<p>We&rsquo;re based in South Bend, about 70 miles from Kalamazoo, so the travel fee is $300, and that covers your venue walkthrough too. See our <a href="dj-kalamazoo.html">Kalamazoo DJ page</a> for more, or check out the <a href="gallery.html">gallery</a> for more photos and video from Henderson Castle.</p>
+<p>We&rsquo;re based in South Bend, about 70 miles from Kalamazoo. See our <a href="dj-kalamazoo.html">Kalamazoo DJ page</a> for more, or check out the <a href="gallery.html">gallery</a> for more photos and video from Henderson Castle.</p>
 <p><b>Planning an event at Henderson Castle or anywhere in Southwest Michigan?</b> <a href="book.html">Check your date</a> and we&rsquo;ll get back to you with availability and a quote.</p>""")]
 def post_page(title, date, body):
     return f"""<div class="page-hero"><div class="wrap" style="max-width:860px"><p class="eyebrow"><a href="blog.html">Blog</a> &middot; {date}</p><h1>{title}</h1></div></div>
@@ -327,7 +327,7 @@ CITIES = [
   "We cover Goshen for weddings, school dances, church dances and private parties. Our school and youth sets stay clean and radio-friendly, and our lighting turns gyms and banquet halls into a real dance floor."),
  ("culver", "Culver", "about 40 miles", "$150 (26&ndash;50 miles)",
   "We've played Culver for school events and dances, and we're happy to come back for weddings, formals, graduation parties and lake-season celebrations."),
- ("kalamazoo", "Kalamazoo", "about 70 miles", "$300 (51&ndash;75 miles)",
+ ("kalamazoo", "Kalamazoo", "about 70 miles", "",
   "We DJ in Kalamazoo and across Southwest Michigan, including events at <a href='https://www.hendersoncastle.com/' target='_blank' rel='noopener'>Henderson Castle</a>. Weddings, birthdays, college events and parties get full production sound and lighting."),
  ("fort-wayne", "Fort Wayne", "about 90 miles", "$450 (76&ndash;100 miles)",
   "We travel to Fort Wayne for weddings, retail and store events, corporate parties and private celebrations. Tell us your venue and hours, and we'll quote it with travel included."),
@@ -336,7 +336,7 @@ def city_page(slug, name, miles, travel, intro):
     return f"""<div class="page-hero"><div class="wrap"><p class="eyebrow">{name}, {'MI' if name=='Kalamazoo' else 'IN'}</p><h1>{name} DJ for weddings &amp; events</h1><p class="lead">DJ1203 Productions brings pro sound, lighting and a packed dance floor to {name}. We&rsquo;re based in South Bend, {miles} away.</p>
 <div class="cta"><a class="btn" href="book.html">Check my date</a><a class="btn ghost" href="packages.html">See packages</a></div></div></div>
 <section><div class="wrap split"><div><h2>DJ service in {name}</h2><p class="muted">{intro}</p>
-{ticks([f"Travel to {name}: {travel}. Exact fee is based on your venue address", "Travel fee includes a walkthrough visit before your event", "Every package includes a live DJ/MC, 2 PA speakers, 2 subwoofers and a wireless mic", "Weddings from $1,200, parties and events from $600", "Fully insured, with certificates of insurance for your venue on request", "Hometown Heroes: 10% off personal events for military, first responders, nurses, teachers and truck drivers"])}</div>
+{ticks([f"Travel to {name}: {travel}. Exact fee is based on your venue address" if travel else f"Travel to {name}: the exact fee is based on your venue address", "Travel fee includes a walkthrough visit before your event", "Every package includes a live DJ/MC, 2 PA speakers, 2 subwoofers and a wireless mic", "Weddings from $1,200, parties and events from $600", "Fully insured, with certificates of insurance for your venue on request", "Hometown Heroes: 10% off personal events for military, first responders, nurses, teachers and truck drivers"])}</div>
 <div class="photo"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth and lighting at an event" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div></div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow">Events we cover in {name}</p><h2>Every kind of event</h2>
 <div class="evlist">{"".join(f'<a class="ev" href="{u}"><b>{t}</b><span>{d}</span></a>' for t,d,u,i in cards)}</div></div></section>
