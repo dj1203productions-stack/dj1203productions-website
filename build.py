@@ -293,7 +293,7 @@ POSTS = [("blog-prom-dj-planning-guide.html", "Planning prom? How to keep the da
  ("blog-henderson-castle-kalamazoo.html", "Henderson Castle, Kalamazoo: DJing a historic castle", "December 2026",
   "What it&rsquo;s like to bring full DJ sound and lighting into Henderson Castle in Kalamazoo, and what to know if you&rsquo;re planning an event there.",
   """<p class="lead">Some venues just do half the work for you. Henderson Castle in Kalamazoo is one of them: chandeliers, carved wood and old-world rooms full of character. When the lights come up and the dance floor fills, it feels like a party in a movie.</p>
-<div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-wide.jpg" alt="DJ1203 Productions DJ booth set up inside Henderson Castle in Kalamazoo" style="aspect-ratio:16/9;object-fit:cover"></div>
+<div class="photo" style="margin:26px 0"><img src="assets/photos/chris-henderson-smile.jpg" alt="Chris of DJ1203 Productions smiling behind his DJ booth inside Henderson Castle in Kalamazoo" style="aspect-ratio:16/9;object-fit:cover;object-position:50% 30%"></div>
 <h2>Why we love playing Henderson Castle</h2>
 <p>Historic venues have character you can&rsquo;t fake. The rooms at Henderson Castle are full of detail, so lighting matters more than usual. Warm uplighting on the walls brings out the woodwork, and moving heads and beams make the dance floor pop without fighting the room. We run all of our lighting through SoundSwitch, so it moves with the music all night.</p>
 <div class="photo" style="margin:26px 0"><img src="assets/photos/henderson-djing-pink.jpg" alt="Mixing under pink lighting at Henderson Castle" style="aspect-ratio:16/9;object-fit:cover"></div>
